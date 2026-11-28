@@ -313,7 +313,7 @@ SCHERMEN.exvol = function(c){
     const imgs=(v.img||[]).map(s=>`<button class="knop zacht klein" onclick="exvImg(${i},'${s}')">${s.includes('-b-')?'📊 Informatiebron':'📄 Examenpagina'}</button>`).join(' ');
     const a=E.antw[v.id];
     let inv;
-    if(v.t==='ex') inv=`<div class="opties">${v.o.map((o,k)=>`<button class="optie ${a===k?'kies':''} ${nakijk?(k===v.a?'goed':a===k?'fout':''):''}" ${nakijk?'disabled':''} onclick="exvMc(${i},${k})"><span class="l">${'ABCDE'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+    if(v.t==='ex') inv=`<div class="opties">${v.o.map((o,k)=>`<button class="optie ${a===k?'kies':''} ${nakijk?(k===v.a?'goed':a===k?'fout':''):''}" ${nakijk?'disabled':''} onclick="exvMc(${i},${k})"><span class="l">${'ABCDEF'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
     else inv=nakijk?`<div class="exvMijn">${a?esc(a):'<span class="zacht">Geen antwoord gegeven.</span>'}</div>`:`<textarea rows="4" oninput="exvTyp(${i},this.value)" placeholder="Je antwoord">${esc(a||'')}</textarea>`;
     return h+`<div class="kaart exvVraag" id="exv${i}"><div class="exvKop"><b>Vraag ${v.nr}</b><span class="zacht">${v.pnt||1}p</span>${nakijk?`<span class="exvPnt" id="exvP${i}"></span>`:''}</div>
       ${imgs?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${imgs}</div><div id="exvImg${i}"></div>`:''}

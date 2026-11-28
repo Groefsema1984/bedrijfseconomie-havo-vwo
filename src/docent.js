@@ -58,7 +58,7 @@ function tekenDocent(){
   const o=$('#dOut'); if(!o||!D) return;
   const klassen=[...new Set(D.spelers.map(s=>s.klas))].sort();
   const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
-  const tabs=[['overzicht','Overzicht'],['klas','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
+  const tabs=[['overzicht','Overzicht'],['klas','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
     <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
     ${tabs.map(([k,t])=>`<button class="knop ${dTab===k&&!dSel?'':'zacht'}" style="min-height:44px;padding:8px 14px" onclick="dTab='${k}';dSel=null;tekenDocent()">${t}</button>`).join('')}
@@ -70,7 +70,7 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,eindtermen:dEindtermen,examen:dExamen}[dTab](sp);
+  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen}[dTab](sp);
   o.innerHTML=kopbalk+(sp.length||dSel?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 

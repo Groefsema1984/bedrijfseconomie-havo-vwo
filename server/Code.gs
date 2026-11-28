@@ -50,6 +50,8 @@ function doPost(e) {
       case 'herstel': return uit_(herstel_(d));
       case 'sync': return uit_(sync_(d));
       case 'overzicht': return uit_(overzicht_(d));
+      case 'vraagstats': return uit_(vraagstats_());
+      case 'vraagbeheer': return uit_(vraagbeheer_(d));
       default: return uit_({ ok: false, fout: 'Onbekende actie' });
     }
   } catch (err) {
@@ -113,6 +115,57 @@ function overzicht_(d) {
     const sam = samenvat_(s); sam.code = String(x[3]).replace(/^'/, ''); return sam;
   });
   return { ok: true, spelers: spelers };
+}
+
+// ---------- Vraagkwaliteit: de zelflerende vragenbank ----------
+// 'vraagstats' telt per vraag alle leerlingen samen: [aantal leerlingen, goed, fout, onderscheidend vermogen, {fout antwoord: aantal}].
+// Onderscheidend vermogen = score van de sterkste helft min score van de zwakste helft (op basis van al hun andere antwoorden).
+// Geen namen, dus geen docentcode nodig. Wordt 15 minuten bewaard in de cache.
+// 'vraagbeheer' (docentcode) zet een vraag uit ('uit'), keurt hem goed ('aan') of geeft hem terug aan de app (iets anders).
+function vraagstats_() {
+  const cache = CacheService.getScriptCache();
+  let stats = null; try { stats = JSON.parse(cache.get('VRAAGSTATS') || 'null'); } catch (e) {}
+  if (!stats) { stats = berekenVraagstats_(); try { cache.put('VRAAGSTATS', JSON.stringify(stats), 900); } catch (e) {} }
+  return { ok: true, stats: stats, beheer: leesBeheer_() };
+}
+function berekenVraagstats_() {
+  const db = sheet_('Data'); if (db.getLastRow() < 2) return {};
+  const agg = {};
+  db.getRange(2, 1, db.getLastRow() - 1, 6).getValues().forEach(function (x) {
+    let s; try { s = JSON.parse(String(x[2]) + String(x[3]) + String(x[4]) + String(x[5])); } catch (e) { return; }
+    if (!s || !s.vr || s.alles || s.klas === 'Docent' || /docent/i.test(s.naam || '')) return;
+    const vr = s.vr; let G = 0, F = 0;
+    Object.keys(vr).forEach(function (k) { G += vr[k].g || 0; F += vr[k].f || 0; });
+    Object.keys(vr).forEach(function (k) {
+      const r = vr[k], t = (r.g || 0) + (r.f || 0); if (!t) return;
+      const a = agg[k] || (agg[k] = { n: 0, g: 0, f: 0, l: [], w: {} }); a.n++; a.g += r.g || 0; a.f += r.f || 0;
+      const rg = G - (r.g || 0), rf = F - (r.f || 0); if (rg + rf) a.l.push([rg / (rg + rf), (r.g || 0) / t]);
+      Object.keys(r.w || {}).forEach(function (o) { a.w[o] = (a.w[o] || 0) + r.w[o]; });
+    });
+  });
+  const uit = {};
+  Object.keys(agg).forEach(function (k) {
+    const a = agg[k]; let disc = null;
+    if (a.l.length >= 4) {
+      a.l.sort(function (x, y) { return x[0] - y[0]; }); const h = Math.floor(a.l.length / 2);
+      const gem = function (r) { return r.reduce(function (s, x) { return s + x[1]; }, 0) / r.length; };
+      disc = Math.round((gem(a.l.slice(-h)) - gem(a.l.slice(0, h))) * 100) / 100;
+    }
+    uit[k] = Object.keys(a.w).length ? [a.n, a.g, a.f, disc, a.w] : [a.n, a.g, a.f, disc];
+  });
+  return uit;
+}
+function leesBeheer_() {
+  const p = PropertiesService.getScriptProperties().getProperties(); const o = {};
+  Object.keys(p).forEach(function (k) { if (k.indexOf('VB:') === 0) o[k.slice(3)] = p[k]; });
+  return o;
+}
+function vraagbeheer_(d) {
+  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  const id = String(d.id || '').slice(0, 120); if (!id) throw new Error('Geen vraag gekozen');
+  const props = PropertiesService.getScriptProperties();
+  if (d.status === 'uit' || d.status === 'aan') props.setProperty('VB:' + id, d.status); else props.deleteProperty('VB:' + id);
+  return { ok: true, beheer: leesBeheer_() };
 }
 
 // ---------- Opslag ----------
