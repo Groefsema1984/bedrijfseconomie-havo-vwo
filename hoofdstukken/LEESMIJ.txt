@@ -33,6 +33,12 @@ Formaat:
   - fout antwoord
   - fout antwoord
   > uitleg die de leerling na het antwoorden ziet
+  ### OPEN
+  Leg uit waarom de break-evenafzet daalt als de verkoopprijs stijgt.   ('leg uit'-vraag, zoals op het examen)
+  • De dekkingsbijdrage per stuk wordt hoger (1p)                        (per scorepunt een regel met '•' en '(1p)')
+  • Er zijn dus minder stuks nodig om de constante kosten te dekken (1p)
+  > eventueel een uitleg die de leerling na het nakijken ziet
+  De leerling typt zijn antwoord, ziet daarna de scorepunten en vinkt aan wat hij goed heeft.
 
 Eén hoofdstuk per bestand (een gedeeld havo/vwo-hoofdstuk telt als één).
 

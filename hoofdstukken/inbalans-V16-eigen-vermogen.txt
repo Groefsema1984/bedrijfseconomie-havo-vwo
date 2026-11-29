@@ -90,6 +90,10 @@ Waarom ligt de emissiekoers meestal onder de beurskoers?
 - Om het agio zo groot mogelijk te maken
 - Omdat de nominale waarde dan stijgt
 > Een korting op de beurskoers trekt kopers.
+### OPEN
+Leg uit waarom de emissiekoers bij een emissie meestal onder de beurskoers ligt.
+• Anders kopen beleggers liever bestaande aandelen op de beurs (1p)
+• Met een lagere koers zijn de nieuwe aandelen aantrekkelijk, zodat de emissie slaagt (1p)
 
 ## § 16.4 | Reserves
 onderwerp: D.financ
@@ -120,6 +124,11 @@ Een student zegt: 'Een nv met € 5 miljoen aan reserves heeft dus € 5 miljoen
 - Reserves mogen niet op de bank staan
 - Niets: reserves zijn liquide middelen
 > Het vermogen kan in gebouwen, voorraden enzovoort zitten.
+### OPEN
+Een nv geeft aandelen uit met een nominale waarde van € 5 tegen een emissiekoers van € 12.
+Leg uit wat er op de balans gebeurt met het verschil van € 7 per aandeel.
+• Het geplaatst aandelenkapitaal stijgt alleen met de nominale waarde van € 5 per aandeel (1p)
+• Het verschil van € 7 per aandeel komt op de agioreserve (1p)
 
 ## § 16.5 | Intrinsieke waarde
 onderwerp: D.financ
@@ -147,3 +156,7 @@ Waarom ligt de beurskoers van een snelgroeiend techbedrijf vaak ver boven de int
 - De nominale waarde is hoger dan de beurskoers
 - De reserves tellen niet mee voor de beurskoers
 > Beurskoers kijkt vooruit, de balans kijkt terug.
+### OPEN
+Leg uit waarom de beurskoers van een aandeel hoger kan zijn dan de intrinsieke waarde.
+• De intrinsieke waarde is gebaseerd op het eigen vermogen zoals het op de balans staat (1p)
+• De beurskoers hangt af van wat beleggers verwachten van de toekomstige winst en dividenden (1p)

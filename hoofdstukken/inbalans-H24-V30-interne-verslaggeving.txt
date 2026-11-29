@@ -32,6 +32,24 @@ Omzet € 500.000, inkoopwaarde € 300.000, overige kosten € 150.000. Wat is 
 - € 350.000
 - € 150.000
 > 500.000 − 300.000 − 150.000.
+### MC
+Een onderneming koopt een bestelbus op rekening. Wat verandert er op de balans?
+* De vaste activa en de crediteuren stijgen
+- De vaste activa stijgen en de liquide middelen dalen
+- Het eigen vermogen stijgt
+- Alleen de winst-en-verliesrekening verandert
+> Op rekening kopen betekent nog niet betalen: er komt een bezit bij en een schuld aan de leverancier.
+### MC
+Brutoresultaat € 200.000, bedrijfskosten € 120.000, interestkosten € 20.000, belasting 25% van het resultaat vóór belasting. Wat is het nettoresultaat?
+* € 45.000
+- € 60.000
+- € 80.000
+- € 15.000
+> Bedrijfsresultaat = 200.000 − 120.000 = 80.000. Vóór belasting: 80.000 − 20.000 = 60.000. Na belasting: 60.000 × 0,75 = € 45.000.
+### OPEN
+Leg uit waarom een balans een momentopname is en een winst-en-verliesrekening niet.
+• Een balans laat de bezittingen en het vermogen op één moment zien (1p)
+• Een winst-en-verliesrekening laat de opbrengsten en kosten over een hele periode zien (1p)
 
 ## § 24.2 / 30.2 | Liquiditeitsbegroting
 onderwerp: A.liquid
@@ -60,6 +78,25 @@ De liquiditeitsbegroting laat in mei een tekort zien. Welke maatregel helpt het 
 - De verkoopprijs voor volgend jaar verhogen
 - Meer voorraad inkopen
 > Ontvangsten naar voren halen.
+### MC
+Beginsaldo € 5.000, ontvangsten € 42.000, uitgaven € 50.000. Wat is het eindsaldo liquide middelen?
+* € 3.000 negatief
+- € 3.000 positief
+- € 8.000 negatief
+- € 97.000 positief
+> 5.000 + 42.000 − 50.000 = −3.000: een tekort.
+### MC
+Een onderneming lost in maart € 10.000 af op een lening. Waar staat dit bedrag?
+* Alleen in de liquiditeitsbegroting, als uitgave
+- Alleen in de resultatenbegroting, als kosten
+- In beide begrotingen
+- In geen van beide
+> Een aflossing is een uitgave, maar geen kosten. De interest over de lening is wel kosten.
+### OPEN
+Een webwinkel verkoopt in november veel op rekening. De klanten betalen na twee maanden.
+Leg uit waarom de webwinkel in november toch een liquiditeitstekort kan krijgen, ook al is de omzet hoog.
+• De verkopen op rekening leveren in november nog geen ontvangsten op (1p)
+• De inkopen en andere uitgaven voor die verkopen moeten wel al betaald worden (1p)
 
 ## § 24.3 / 30.3 | Prestatie-indicatoren
 onderwerp: G.kengetal
@@ -89,3 +126,22 @@ Inkoopwaarde van de omzet € 600.000, gemiddelde voorraad € 100.000. Wat is d
 - 60
 - 1,7
 > 600.000 / 100.000 = 6 keer per jaar.
+### MC
+Winkel A heeft een omzet van € 900.000 op 300 m². Winkel B heeft een omzet van € 1.000.000 op 400 m². Welke winkel heeft de hoogste omzet per m²?
+* Winkel A, € 3.000 per m²
+- Winkel B, € 2.500 per m²
+- Ze zijn gelijk
+- Dat kun je niet berekenen
+> A: 900.000 / 300 = € 3.000. B: 1.000.000 / 400 = € 2.500.
+### MC
+De omloopsnelheid van de voorraad daalt van 8 naar 6. Wat betekent dat?
+* De voorraad ligt gemiddeld langer in het magazijn
+- De voorraad ligt gemiddeld korter in het magazijn
+- De omzet is gestegen
+- De onderneming heeft minder voorraad
+> Een lagere omloopsnelheid: de voorraad wordt minder vaak per jaar verkocht, dus hij ligt langer op de plank.
+### OPEN
+Een supermarktketen meet het aantal klachten per 1.000 klanten.
+Leg uit waarom deze KPI pas zinvol is als je hem vergelijkt. Noem ook waarmee je hem kunt vergelijken.
+• Eén getal zegt niet of de prestatie goed of slecht is (1p)
+• Vergelijken met bijvoorbeeld de norm, een vorige periode of een concurrent (1p)

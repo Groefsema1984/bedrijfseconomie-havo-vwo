@@ -84,6 +84,14 @@ Zonder server-URL draait de app in testmodus: alles staat dan alleen op het appa
 4. Eenmalig: kies de functie **installeerOnderhoud** en klik op **Uitvoeren**. Elke maand verhuist het logboek dan alles ouder
    dan 90 dagen naar een apart archiefbestand op je Drive, zodat de Sheet snel blijft.
 
+## 'Leg uit'-vragen in de hoofdstukken
+
+Naast meerkeuze en rekenen staan er nu open vragen in de levels, zoals op het examen ("Leg uit waarom..."). De leerling typt zijn
+antwoord, ziet daarna de scorepunten en vinkt aan wat hij goed heeft. Fouten komen in de herhaalronde. Je maakt ze zelf met een blok
+`### OPEN` in een hoofdstukbestand (zie `hoofdstukken/LEESMIJ.txt`). Eerste ronde (29 november 2026): break-even, interne verslaggeving,
+financiële planning en regels winst-en-verliesrekening (ook 23 extra meerkeuzevragen), plus vermogen, eisen financiers, belastingen,
+winstverdeling en eigen vermogen (vwo). Door Claude geschreven: lees ze na.
+
 ## Lesgroepen en opdrachten
 
 - **Lesgroep**: een leerling vult bij het aanmaken van zijn account (of later op het Account-scherm) zijn lesgroep in, bijvoorbeeld
