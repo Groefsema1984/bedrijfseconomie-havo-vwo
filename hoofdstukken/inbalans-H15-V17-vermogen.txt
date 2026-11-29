@@ -52,6 +52,11 @@ Een lening van € 120.000 wordt in 6 jaar lineair afgelost; de interest is 5%. 
 - € 1.000
 - € 25.000
 > Schuld begin jaar 2 = 120.000 − 20.000 = 100.000; 5% = € 5.000.
+### OPEN
+Een bank vraagt bij een onderhandse lening om een hypotheek op het bedrijfspand.
+Leg uit waarom de bank dat doet.
+• Als de onderneming niet kan terugbetalen, mag de bank het pand laten verkopen (1p)
+• Zo loopt de bank minder risico dat ze haar geld kwijtraakt (1p)
 
 ## § 15.3 / 17.2 | Obligatielening
 onderwerp: D.financ
@@ -80,6 +85,10 @@ Wat gebeurt er meestal met de beurskoers van bestaande obligaties als de marktre
 - Die blijft altijd gelijk aan de nominale waarde
 - De couponrente stijgt mee
 > Oude obligaties worden minder aantrekkelijk.
+### OPEN
+Leg uit waarom de beurskoers van een bestaande obligatie daalt als de marktrente stijgt.
+• Nieuwe obligaties geven dan een hogere rente (1p)
+• Een bestaande obligatie met een lagere, vaste couponrente is dan minder aantrekkelijk, dus beleggers willen er minder voor betalen (1p)
 
 ## § - / 17.3 | Converteerbare obligatielening
 onderwerp: D.financ
@@ -168,3 +177,7 @@ Een onderneming staat gemiddeld € 40.000 rood bij een debetrente van 9% per ja
 - € 36.000
 - € 360
 > 9% × 40.000 = € 3.600.
+### OPEN
+Leg uit waarom een onderneming een nieuwe machine niet met een rekening-courantkrediet moet financieren.
+• Een machine wordt jarenlang gebruikt en moet daarom met lang vermogen worden gefinancierd (1p)
+• Rekening-courantkrediet is kort vermogen: de bank kan het snel opzeggen en de interest is hoog (1p)

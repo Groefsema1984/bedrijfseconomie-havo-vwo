@@ -4136,6 +4136,15 @@ LEVELS.h15.push(...[
 "u": "Een korting op de beurskoers trekt kopers."
 },
 {
+"id": "h15.h15_1.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom de emissiekoers bij een emissie meestal onder de beurskoers ligt.",
+"model": "• Anders kopen beleggers liever bestaande aandelen op de beurs (1p)\n• Met een lagere koers zijn de nieuwe aandelen aantrekkelijk, zodat de emissie slaagt (1p)",
+"pnt": 2
+},
+{
 "id": "h15.h15_1.k01",
 "t": "koppel",
 "e": "D.financ",
@@ -4538,6 +4547,15 @@ LEVELS.h15.push(...[
 "u": "Schuld begin jaar 2 = 120.000 − 20.000 = 100.000; 5% = € 5.000."
 },
 {
+"id": "h15.h15_2.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Een bank vraagt bij een onderhandse lening om een hypotheek op het bedrijfspand.\nLeg uit waarom de bank dat doet.",
+"model": "• Als de onderneming niet kan terugbetalen, mag de bank het pand laten verkopen (1p)\n• Zo loopt de bank minder risico dat ze haar geld kwijtraakt (1p)",
+"pnt": 2
+},
+{
 "id": "h15.h15_2.k01",
 "t": "koppel",
 "e": "D.financ",
@@ -4665,6 +4683,15 @@ LEVELS.h15.push(...[
 ],
 "a": 0,
 "u": "Oude obligaties worden minder aantrekkelijk."
+},
+{
+"id": "h15.h15_3.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom de beurskoers van een bestaande obligatie daalt als de marktrente stijgt.",
+"model": "• Nieuwe obligaties geven dan een hogere rente (1p)\n• Een bestaande obligatie met een lagere, vaste couponrente is dan minder aantrekkelijk, dus beleggers willen er minder voor betalen (1p)",
+"pnt": 2
 },
 {
 "id": "h15.h15_3.k01",
@@ -4926,6 +4953,15 @@ LEVELS.h15.push(...[
 ],
 "a": 0,
 "u": "9% × 40.000 = € 3.600."
+},
+{
+"id": "h15.h15_5.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom een onderneming een nieuwe machine niet met een rekening-courantkrediet moet financieren.",
+"model": "• Een machine wordt jarenlang gebruikt en moet daarom met lang vermogen worden gefinancierd (1p)\n• Rekening-courantkrediet is kort vermogen: de bank kan het snel opzeggen en de interest is hoog (1p)",
+"pnt": 2
 },
 {
 "id": "h15.h15_5.k01",
@@ -5502,6 +5538,15 @@ LEVELS.h16.push(...[
 ],
 "a": 0,
 "u": "Eigen vermogen is de buffer voor de schuldeisers."
+},
+{
+"id": "h16.h16_4.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Een bank kijkt bij een kredietaanvraag naar de solvabiliteit van de onderneming.\nLeg uit waarom.",
+"model": "• De solvabiliteit laat zien hoe groot het eigen vermogen is ten opzichte van het vreemd vermogen (1p)\n• Hoe meer eigen vermogen, hoe meer verlies de onderneming kan opvangen voordat de bank geld verliest (1p)",
+"pnt": 2
 },
 {
 "id": "h16.h16_4.k01",
@@ -8621,6 +8666,43 @@ LEVELS.h21.push(...[
 "u": "Proportioneel variabel."
 },
 {
+"id": "h21.h21_1.m03",
+"t": "mc",
+"e": "F.breakeven",
+"q": "De afzet stijgt van 10.000 naar 12.000 stuks. Wat gebeurt er met de constante kosten per stuk?",
+"o": [
+"Die dalen",
+"Die stijgen",
+"Die blijven gelijk",
+"Die worden nul"
+],
+"a": 0,
+"u": "De constante kosten blijven in totaal gelijk, maar worden over meer stuks verdeeld."
+},
+{
+"id": "h21.h21_1.m04",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Constante kosten € 200.000, normale productie 40.000 stuks, variabele kosten € 6 per stuk. Wat is de integrale kostprijs?",
+"o": [
+"€ 11",
+"€ 5",
+"€ 6",
+"€ 16"
+],
+"a": 0,
+"u": "C/N + V/W = 200.000 / 40.000 + 6 = 5 + 6 = € 11."
+},
+{
+"id": "h21.h21_1.o01",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Een fietsenfabriek gaat volgend jaar meer fietsen maken en verkopen. De variabele kosten per fiets blijven gelijk.\nLeg uit waarom de gemiddelde totale kosten per fiets dan dalen.",
+"model": "• De constante kosten blijven in totaal gelijk (1p)\n• Ze worden over meer fietsen verdeeld, dus de constante kosten per fiets dalen (1p)",
+"pnt": 2
+},
+{
 "id": "h21.h21_1.k01",
 "t": "koppel",
 "e": "F.breakeven",
@@ -8759,6 +8841,52 @@ LEVELS.h21.push(...[
 ],
 "a": 0,
 "u": "Hogere dekkingsbijdrage per stuk."
+},
+{
+"id": "h21.h21_2.m03",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Verkoopprijs € 40, variabele kosten € 24 per stuk, constante kosten € 96.000. De afzet is 8.000 stuks. Wat is het resultaat?",
+"o": [
+"€ 32.000 winst",
+"€ 128.000 winst",
+"€ 64.000 winst",
+"€ 32.000 verlies"
+],
+"a": 0,
+"u": "Break-evenafzet = 96.000 / (40 − 24) = 6.000 stuks. Resultaat = (8.000 − 6.000) × 16 = € 32.000 winst."
+},
+{
+"id": "h21.h21_2.m04",
+"t": "mc",
+"e": "F.breakeven",
+"q": "De break-evenafzet is 6.000 stuks en de verwachte afzet 8.000 stuks. Wat is de veiligheidsmarge?",
+"o": [
+"25%",
+"33,3%",
+"75%",
+"20%"
+],
+"a": 0,
+"u": "(8.000 − 6.000) / 8.000 × 100% = 25%. Je deelt door de verwachte afzet, niet door de break-evenafzet."
+},
+{
+"id": "h21.h21_2.o01",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Leg uit waarom de break-evenafzet daalt als de verkoopprijs stijgt en de kosten gelijk blijven.",
+"model": "• De dekkingsbijdrage per stuk wordt hoger (1p)\n• Er zijn dan minder stuks nodig om de constante kosten terug te verdienen (1p)",
+"pnt": 2
+},
+{
+"id": "h21.h21_2.o02",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Een ondernemer zegt: \"Als de variabele kosten per stuk stijgen, verandert de break-evenafzet niet, want de constante kosten blijven gelijk.\"\nLeg uit dat deze ondernemer ongelijk heeft.",
+"model": "• Hogere variabele kosten per stuk maken de dekkingsbijdrage per stuk kleiner (1p)\n• Er zijn dan meer stuks nodig om de constante kosten te dekken, dus de break-evenafzet stijgt (1p)",
+"pnt": 2
 },
 {
 "id": "h21.h21_2.k01",
@@ -8943,6 +9071,43 @@ LEVELS.h21.push(...[
 ],
 "a": 0,
 "u": "Hogere constante kosten, hogere break-evenafzet."
+},
+{
+"id": "h21.h21_3.m03",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Bij de verwachte afzet ligt de TO-lijn boven de TK-lijn. Wat betekent dat?",
+"o": [
+"De onderneming maakt bij die afzet winst",
+"De onderneming maakt bij die afzet verlies",
+"De onderneming zit precies op het break-evenpunt",
+"De constante kosten zijn hoger dan de omzet"
+],
+"a": 0,
+"u": "Rechts van het break-evenpunt ligt de omzet boven de kosten: winstgebied."
+},
+{
+"id": "h21.h21_3.m04",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Wat gebeurt er in de break-evengrafiek als de verkoopprijs daalt?",
+"o": [
+"De TO-lijn wordt minder steil en het break-evenpunt schuift naar rechts",
+"De TK-lijn schuift omhoog en het break-evenpunt schuift naar links",
+"De TO-lijn wordt steiler en het break-evenpunt schuift naar links",
+"Er verandert niets, want de kosten blijven gelijk"
+],
+"a": 0,
+"u": "Een lagere prijs geeft minder omzet per stuk. TO en TK snijden elkaar dan bij een grotere afzet."
+},
+{
+"id": "h21.h21_3.o01",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Leg uit waarom in een break-evengrafiek de lijn van de totale omzet in de oorsprong begint en de lijn van de totale kosten niet.",
+"model": "• Bij een afzet van nul is de omzet nul (1p)\n• Bij een afzet van nul zijn er wel constante kosten, dus de TK-lijn begint ter hoogte van de constante kosten (1p)",
+"pnt": 2
 },
 {
 "id": "h21.h21_3.k01",
@@ -9570,6 +9735,15 @@ LEVELS.h22.push(...[
 "u": "De vrijstelling is een percentage van de winst ná ondernemersaftrek."
 },
 {
+"id": "h22.h22_3.o01",
+"t": "open",
+"e": "B.rechtsvorm",
+"titel": "Leg uit",
+"q": "Een eenmanszaak maakt al jaren een hoge winst. De eigenaar overweegt een bv op te richten.\nLeg uit waarom dat voor de belasting voordelig kan zijn.",
+"model": "• De winst van een eenmanszaak valt in box 1, waar een hoge winst tegen een hoog tarief wordt belast (1p)\n• Een bv betaalt vennootschapsbelasting, met een lager tarief (19% en 25,8%) (1p)",
+"pnt": 2
+},
+{
 "id": "h22.h22_3.k01",
 "t": "koppel",
 "e": "B.rechtsvorm",
@@ -9752,6 +9926,15 @@ LEVELS.h22.push(...[
 ],
 "a": 0,
 "u": "Goed voor de liquiditeit."
+},
+{
+"id": "h22.h22_4.o01",
+"t": "open",
+"e": "B.rechtsvorm",
+"titel": "Leg uit",
+"q": "Leg uit waarom een preferent aandeel minder risico geeft dan een gewoon aandeel.",
+"model": "• Preferente aandeelhouders krijgen als eerste hun vaste dividend (1p)\n• Gewone aandeelhouders krijgen pas wat er daarna overblijft, dus hun dividend schommelt meer (1p)",
+"pnt": 2
 },
 {
 "id": "h22.h22_4.k01",
@@ -10514,6 +10697,43 @@ LEVELS.h24.push(...[
 "u": "500.000 − 300.000 − 150.000."
 },
 {
+"id": "h24.h24_1.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "Een onderneming koopt een bestelbus op rekening. Wat verandert er op de balans?",
+"o": [
+"De vaste activa en de crediteuren stijgen",
+"De vaste activa stijgen en de liquide middelen dalen",
+"Het eigen vermogen stijgt",
+"Alleen de winst-en-verliesrekening verandert"
+],
+"a": 0,
+"u": "Op rekening kopen betekent nog niet betalen: er komt een bezit bij en een schuld aan de leverancier."
+},
+{
+"id": "h24.h24_1.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Brutoresultaat € 200.000, bedrijfskosten € 120.000, interestkosten € 20.000, belasting 25% van het resultaat vóór belasting. Wat is het nettoresultaat?",
+"o": [
+"€ 45.000",
+"€ 60.000",
+"€ 80.000",
+"€ 15.000"
+],
+"a": 0,
+"u": "Bedrijfsresultaat = 200.000 − 120.000 = 80.000. Vóór belasting: 80.000 − 20.000 = 60.000. Na belasting: 60.000 × 0,75 = € 45.000."
+},
+{
+"id": "h24.h24_1.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Leg uit waarom een balans een momentopname is en een winst-en-verliesrekening niet.",
+"model": "• Een balans laat de bezittingen en het vermogen op één moment zien (1p)\n• Een winst-en-verliesrekening laat de opbrengsten en kosten over een hele periode zien (1p)",
+"pnt": 2
+},
+{
 "id": "h24.h24_1.k01",
 "t": "koppel",
 "e": "F.planning",
@@ -10699,6 +10919,43 @@ LEVELS.h24.push(...[
 "u": "Ontvangsten naar voren halen."
 },
 {
+"id": "h24.h24_2.m03",
+"t": "mc",
+"e": "A.liquid",
+"q": "Beginsaldo € 5.000, ontvangsten € 42.000, uitgaven € 50.000. Wat is het eindsaldo liquide middelen?",
+"o": [
+"€ 3.000 negatief",
+"€ 3.000 positief",
+"€ 8.000 negatief",
+"€ 97.000 positief"
+],
+"a": 0,
+"u": "5.000 + 42.000 − 50.000 = −3.000: een tekort."
+},
+{
+"id": "h24.h24_2.m04",
+"t": "mc",
+"e": "A.liquid",
+"q": "Een onderneming lost in maart € 10.000 af op een lening. Waar staat dit bedrag?",
+"o": [
+"Alleen in de liquiditeitsbegroting, als uitgave",
+"Alleen in de resultatenbegroting, als kosten",
+"In beide begrotingen",
+"In geen van beide"
+],
+"a": 0,
+"u": "Een aflossing is een uitgave, maar geen kosten. De interest over de lening is wel kosten."
+},
+{
+"id": "h24.h24_2.o01",
+"t": "open",
+"e": "A.liquid",
+"titel": "Leg uit",
+"q": "Een webwinkel verkoopt in november veel op rekening. De klanten betalen na twee maanden.\nLeg uit waarom de webwinkel in november toch een liquiditeitstekort kan krijgen, ook al is de omzet hoog.",
+"model": "• De verkopen op rekening leveren in november nog geen ontvangsten op (1p)\n• De inkopen en andere uitgaven voor die verkopen moeten wel al betaald worden (1p)",
+"pnt": 2
+},
+{
 "id": "h24.h24_2.k01",
 "t": "koppel",
 "e": "A.liquid",
@@ -10826,6 +11083,43 @@ LEVELS.h24.push(...[
 ],
 "a": 0,
 "u": "600.000 / 100.000 = 6 keer per jaar."
+},
+{
+"id": "h24.h24_3.m03",
+"t": "mc",
+"e": "G.kengetal",
+"q": "Winkel A heeft een omzet van € 900.000 op 300 m². Winkel B heeft een omzet van € 1.000.000 op 400 m². Welke winkel heeft de hoogste omzet per m²?",
+"o": [
+"Winkel A, € 3.000 per m²",
+"Winkel B, € 2.500 per m²",
+"Ze zijn gelijk",
+"Dat kun je niet berekenen"
+],
+"a": 0,
+"u": "A: 900.000 / 300 = € 3.000. B: 1.000.000 / 400 = € 2.500."
+},
+{
+"id": "h24.h24_3.m04",
+"t": "mc",
+"e": "G.kengetal",
+"q": "De omloopsnelheid van de voorraad daalt van 8 naar 6. Wat betekent dat?",
+"o": [
+"De voorraad ligt gemiddeld langer in het magazijn",
+"De voorraad ligt gemiddeld korter in het magazijn",
+"De omzet is gestegen",
+"De onderneming heeft minder voorraad"
+],
+"a": 0,
+"u": "Een lagere omloopsnelheid: de voorraad wordt minder vaak per jaar verkocht, dus hij ligt langer op de plank."
+},
+{
+"id": "h24.h24_3.o01",
+"t": "open",
+"e": "G.kengetal",
+"titel": "Leg uit",
+"q": "Een supermarktketen meet het aantal klachten per 1.000 klanten.\nLeg uit waarom deze KPI pas zinvol is als je hem vergelijkt. Noem ook waarmee je hem kunt vergelijken.",
+"model": "• Eén getal zegt niet of de prestatie goed of slecht is (1p)\n• Vergelijken met bijvoorbeeld de norm, een vorige periode of een concurrent (1p)",
+"pnt": 2
 },
 {
 "id": "h24.h24_3.k01",
@@ -10973,6 +11267,43 @@ LEVELS.h25.push(...[
 "u": "400.000 − 250.000."
 },
 {
+"id": "h25.h25_1.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "Op de beginbalans staat € 12.000 crediteuren. Wat betekent dit voor de liquiditeitsbegroting?",
+"o": [
+"In het nieuwe jaar wordt dit bedrag aan leveranciers betaald: een uitgave",
+"In het nieuwe jaar wordt dit bedrag ontvangen: een ontvangst",
+"Het zijn kosten in de resultatenbegroting",
+"Niets, het hoort bij het vorige jaar"
+],
+"a": 0,
+"u": "Crediteuren zijn schulden aan leveranciers die nog betaald moeten worden."
+},
+{
+"id": "h25.h25_1.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Een starter investeert € 80.000 in een pand en € 20.000 in inventaris. Ze financiert met € 30.000 eigen geld en een hypotheek van € 70.000. Hoe groot is het balanstotaal van de openingsbalans?",
+"o": [
+"€ 100.000",
+"€ 80.000",
+"€ 130.000",
+"€ 200.000"
+],
+"a": 0,
+"u": "Debet: 80.000 + 20.000 = 100.000. Credit: 30.000 + 70.000 = 100.000."
+},
+{
+"id": "h25.h25_1.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Op de beginbalans staat de post \"nog te ontvangen interest\" van € 2.000.\nLeg uit wat dit betekent voor de liquiditeitsbegroting en voor de resultatenbegroting van het nieuwe jaar.",
+"model": "• De € 2.000 komt in het nieuwe jaar binnen, dus het is een ontvangst in de liquiditeitsbegroting (1p)\n• Het is een opbrengst van het vorige jaar, dus het staat niet als opbrengst in de resultatenbegroting van het nieuwe jaar (1p)",
+"pnt": 2
+},
+{
 "id": "h25.h25_1.k01",
 "t": "koppel",
 "e": "F.planning",
@@ -11102,6 +11433,43 @@ LEVELS.h25.push(...[
 "u": "Opbrengst in december, ontvangst in januari."
 },
 {
+"id": "h25.h25_2.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "De afschrijving op machines is € 15.000. Waar staat dit bedrag?",
+"o": [
+"Alleen in de resultatenbegroting",
+"Alleen in de liquiditeitsbegroting",
+"In beide begrotingen",
+"In geen van beide"
+],
+"a": 0,
+"u": "Afschrijving is wel kosten, maar er gaat geen geld de deur uit."
+},
+{
+"id": "h25.h25_2.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Begrote winst € 40.000, afschrijvingen € 10.000, een investering van € 60.000. Verder zijn er geen verschillen tussen kosten en uitgaven of opbrengsten en ontvangsten. Hoeveel veranderen de liquide middelen?",
+"o": [
+"Ze dalen met € 10.000",
+"Ze stijgen met € 40.000",
+"Ze dalen met € 20.000",
+"Ze stijgen met € 50.000"
+],
+"a": 0,
+"u": "40.000 + 10.000 (afschrijving is geen uitgave) − 60.000 (investering is wel een uitgave) = −10.000."
+},
+{
+"id": "h25.h25_2.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Een eenmanszaak begroot een winst van € 50.000, maar de liquiditeitsbegroting laat een tekort zien.\nLeg met twee oorzaken uit hoe dat kan.",
+"model": "• Eén oorzaak, bijvoorbeeld: een investering of aflossing is wel een uitgave, maar geen kosten (1p)\n• Een tweede oorzaak, bijvoorbeeld: privéopnamen van de eigenaar, of verkopen op rekening die pas later worden ontvangen (1p)",
+"pnt": 2
+},
+{
 "id": "h25.h25_2.k01",
 "t": "koppel",
 "e": "F.planning",
@@ -11215,6 +11583,43 @@ LEVELS.h25.push(...[
 ],
 "a": 0,
 "u": "De begrotingen sluiten op elkaar aan."
+},
+{
+"id": "h25.h25_3.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "Eigen vermogen begin € 150.000, begrote winst € 30.000, privéopnamen € 25.000. Wat is het eigen vermogen op de begrote eindbalans?",
+"o": [
+"€ 155.000",
+"€ 180.000",
+"€ 125.000",
+"€ 205.000"
+],
+"a": 0,
+"u": "150.000 + 30.000 − 25.000 = € 155.000."
+},
+{
+"id": "h25.h25_3.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Lening begin € 100.000, aflossing € 10.000, interest € 4.000. Welk bedrag staat er op de begrote eindbalans?",
+"o": [
+"€ 90.000",
+"€ 86.000",
+"€ 96.000",
+"€ 104.000"
+],
+"a": 0,
+"u": "Alleen de aflossing verlaagt de lening. Interest zijn kosten en verandert de schuld niet."
+},
+{
+"id": "h25.h25_3.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Bij het opstellen van de begrote eindbalans is de debetkant € 5.000 hoger dan de creditkant.\nLeg uit wat dit betekent en noem een mogelijke oorzaak.",
+"model": "• Er zit een fout in een van de begrotingen, want debet en credit moeten gelijk zijn (1p)\n• Een mogelijke oorzaak, bijvoorbeeld een rekenfout of een post die maar aan één kant van de balans is verwerkt (1p)",
+"pnt": 2
 },
 {
 "id": "h25.h25_3.k01",
@@ -12613,6 +13018,43 @@ LEVELS.h28.push(...[
 "u": "55.000 − 40.000."
 },
 {
+"id": "h28.h28_1.m03",
+"t": "mc",
+"e": "G.extern",
+"q": "Een klant betaalt in december € 1.200 voor een abonnement van januari tot en met december volgend jaar. Wanneer is dit een opbrengst?",
+"o": [
+"Volgend jaar, als de prestatie wordt geleverd",
+"Dit jaar, omdat het geld nu binnenkomt",
+"De helft dit jaar en de helft volgend jaar",
+"Nooit, het is een schuld"
+],
+"a": 0,
+"u": "Realisatiebeginsel: een opbrengst neem je als de prestatie geleverd is. Tot die tijd is het vooruitontvangen (een schuld)."
+},
+{
+"id": "h28.h28_1.m04",
+"t": "mc",
+"e": "G.extern",
+"q": "In december blijkt dat een klant failliet is en een vordering van € 20.000 niet zal betalen. Wat moet de onderneming doen?",
+"o": [
+"Het verlies nu nemen in de winst-en-verliesrekening",
+"Wachten tot het faillissement is afgewikkeld",
+"Het verlies volgend jaar nemen",
+"Het alleen in de toelichting vermelden"
+],
+"a": 0,
+"u": "Voorzichtigheid: verliezen neem je zodra ze bekend zijn."
+},
+{
+"id": "h28.h28_1.o01",
+"t": "open",
+"e": "G.extern",
+"titel": "Leg uit",
+"q": "Leg uit waarom een vooruitontvangen bedrag door het realisatiebeginsel niet als opbrengst in de winst-en-verliesrekening van dit jaar staat.",
+"model": "• Een opbrengst neem je pas als de prestatie geleverd is (1p)\n• Bij een vooruitontvangen bedrag is de prestatie nog niet geleverd, dus het staat als schuld op de balans (1p)",
+"pnt": 2
+},
+{
 "id": "h28.h28_1.k01",
 "t": "koppel",
 "e": "G.extern",
@@ -12725,6 +13167,43 @@ LEVELS.h28.push(...[
 ],
 "a": 0,
 "u": "350.000 × 0,75."
+},
+{
+"id": "h28.h28_2.m03",
+"t": "mc",
+"e": "G.extern",
+"q": "Welke post vind je in een functionele, maar niet in een categoriale winst-en-verliesrekening?",
+"o": [
+"Verkoopkosten",
+"Lonen en salarissen",
+"Afschrijvingen",
+"Belasting"
+],
+"a": 0,
+"u": "Functioneel deel je de kosten in naar functie: kostprijs van de omzet, verkoopkosten en algemene beheerskosten."
+},
+{
+"id": "h28.h28_2.m04",
+"t": "mc",
+"e": "G.extern",
+"q": "Omzet € 2.000.000, kostprijs van de omzet € 1.200.000, verkoopkosten € 300.000, algemene beheerskosten € 200.000. Wat is het bedrijfsresultaat?",
+"o": [
+"€ 300.000",
+"€ 800.000",
+"€ 500.000",
+"€ 600.000"
+],
+"a": 0,
+"u": "Brutomarge = 2.000.000 − 1.200.000 = 800.000. Bedrijfsresultaat = 800.000 − 300.000 − 200.000 = € 300.000."
+},
+{
+"id": "h28.h28_2.o01",
+"t": "open",
+"e": "G.extern",
+"titel": "Leg uit",
+"q": "Een belegger wil weten hoeveel een onderneming in totaal aan personeelskosten heeft.\nLeg uit welk model van de winst-en-verliesrekening hij daarvoor het best kan gebruiken.",
+"model": "• Het categoriale model (1p)\n• Daarin zijn de kosten naar soort ingedeeld, dus lonen en sociale lasten staan als aparte posten (1p)",
+"pnt": 2
 },
 {
 "id": "h28.h28_2.k01",
@@ -25404,6 +25883,15 @@ LEVELS.v16.push(...[
 "u": "Een korting op de beurskoers trekt kopers."
 },
 {
+"id": "v16.v16_3.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom de emissiekoers bij een emissie meestal onder de beurskoers ligt.",
+"model": "• Anders kopen beleggers liever bestaande aandelen op de beurs (1p)\n• Met een lagere koers zijn de nieuwe aandelen aantrekkelijk, zodat de emissie slaagt (1p)",
+"pnt": 2
+},
+{
 "id": "v16.v16_3.k01",
 "t": "koppel",
 "e": "D.financ",
@@ -25583,6 +26071,15 @@ LEVELS.v16.push(...[
 "u": "Het vermogen kan in gebouwen, voorraden enzovoort zitten."
 },
 {
+"id": "v16.v16_4.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Een nv geeft aandelen uit met een nominale waarde van € 5 tegen een emissiekoers van € 12.\nLeg uit wat er op de balans gebeurt met het verschil van € 7 per aandeel.",
+"model": "• Het geplaatst aandelenkapitaal stijgt alleen met de nominale waarde van € 5 per aandeel (1p)\n• Het verschil van € 7 per aandeel komt op de agioreserve (1p)",
+"pnt": 2
+},
+{
 "id": "v16.v16_4.k01",
 "t": "koppel",
 "e": "D.financ",
@@ -25724,6 +26221,15 @@ LEVELS.v16.push(...[
 "u": "Beurskoers kijkt vooruit, de balans kijkt terug."
 },
 {
+"id": "v16.v16_5.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom de beurskoers van een aandeel hoger kan zijn dan de intrinsieke waarde.",
+"model": "• De intrinsieke waarde is gebaseerd op het eigen vermogen zoals het op de balans staat (1p)\n• De beurskoers hangt af van wat beleggers verwachten van de toekomstige winst en dividenden (1p)",
+"pnt": 2
+},
+{
 "id": "v16.v16_5.k01",
 "t": "koppel",
 "e": "D.financ",
@@ -25837,6 +26343,15 @@ LEVELS.v17.push(...[
 ],
 "a": 0,
 "u": "Schuld begin jaar 2 = 120.000 − 20.000 = 100.000; 5% = € 5.000."
+},
+{
+"id": "v17.v17_1.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Een bank vraagt bij een onderhandse lening om een hypotheek op het bedrijfspand.\nLeg uit waarom de bank dat doet.",
+"model": "• Als de onderneming niet kan terugbetalen, mag de bank het pand laten verkopen (1p)\n• Zo loopt de bank minder risico dat ze haar geld kwijtraakt (1p)",
+"pnt": 2
 },
 {
 "id": "v17.v17_1.k01",
@@ -25966,6 +26481,15 @@ LEVELS.v17.push(...[
 ],
 "a": 0,
 "u": "Oude obligaties worden minder aantrekkelijk."
+},
+{
+"id": "v17.v17_2.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom de beurskoers van een bestaande obligatie daalt als de marktrente stijgt.",
+"model": "• Nieuwe obligaties geven dan een hogere rente (1p)\n• Een bestaande obligatie met een lagere, vaste couponrente is dan minder aantrekkelijk, dus beleggers willen er minder voor betalen (1p)",
+"pnt": 2
 },
 {
 "id": "v17.v17_2.k01",
@@ -26352,6 +26876,15 @@ LEVELS.v17.push(...[
 ],
 "a": 0,
 "u": "9% × 40.000 = € 3.600."
+},
+{
+"id": "v17.v17_5.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Leg uit waarom een onderneming een nieuwe machine niet met een rekening-courantkrediet moet financieren.",
+"model": "• Een machine wordt jarenlang gebruikt en moet daarom met lang vermogen worden gefinancierd (1p)\n• Rekening-courantkrediet is kort vermogen: de bank kan het snel opzeggen en de interest is hoog (1p)",
+"pnt": 2
 },
 {
 "id": "v17.v17_5.k01",
@@ -26919,6 +27452,15 @@ LEVELS.v18.push(...[
 ],
 "a": 0,
 "u": "Eigen vermogen is de buffer voor de schuldeisers."
+},
+{
+"id": "v18.v18_4.o01",
+"t": "open",
+"e": "D.financ",
+"titel": "Leg uit",
+"q": "Een bank kijkt bij een kredietaanvraag naar de solvabiliteit van de onderneming.\nLeg uit waarom.",
+"model": "• De solvabiliteit laat zien hoe groot het eigen vermogen is ten opzichte van het vreemd vermogen (1p)\n• Hoe meer eigen vermogen, hoe meer verlies de onderneming kan opvangen voordat de bank geld verliest (1p)",
+"pnt": 2
 },
 {
 "id": "v18.v18_4.k01",
@@ -30708,6 +31250,43 @@ LEVELS.v24.push(...[
 "u": "Proportioneel variabel."
 },
 {
+"id": "v24.v24_1.m03",
+"t": "mc",
+"e": "F.breakeven",
+"q": "De afzet stijgt van 10.000 naar 12.000 stuks. Wat gebeurt er met de constante kosten per stuk?",
+"o": [
+"Die dalen",
+"Die stijgen",
+"Die blijven gelijk",
+"Die worden nul"
+],
+"a": 0,
+"u": "De constante kosten blijven in totaal gelijk, maar worden over meer stuks verdeeld."
+},
+{
+"id": "v24.v24_1.m04",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Constante kosten € 200.000, normale productie 40.000 stuks, variabele kosten € 6 per stuk. Wat is de integrale kostprijs?",
+"o": [
+"€ 11",
+"€ 5",
+"€ 6",
+"€ 16"
+],
+"a": 0,
+"u": "C/N + V/W = 200.000 / 40.000 + 6 = 5 + 6 = € 11."
+},
+{
+"id": "v24.v24_1.o01",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Een fietsenfabriek gaat volgend jaar meer fietsen maken en verkopen. De variabele kosten per fiets blijven gelijk.\nLeg uit waarom de gemiddelde totale kosten per fiets dan dalen.",
+"model": "• De constante kosten blijven in totaal gelijk (1p)\n• Ze worden over meer fietsen verdeeld, dus de constante kosten per fiets dalen (1p)",
+"pnt": 2
+},
+{
 "id": "v24.v24_1.k01",
 "t": "koppel",
 "e": "F.breakeven",
@@ -30846,6 +31425,52 @@ LEVELS.v24.push(...[
 ],
 "a": 0,
 "u": "Hogere dekkingsbijdrage per stuk."
+},
+{
+"id": "v24.v24_2.m03",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Verkoopprijs € 40, variabele kosten € 24 per stuk, constante kosten € 96.000. De afzet is 8.000 stuks. Wat is het resultaat?",
+"o": [
+"€ 32.000 winst",
+"€ 128.000 winst",
+"€ 64.000 winst",
+"€ 32.000 verlies"
+],
+"a": 0,
+"u": "Break-evenafzet = 96.000 / (40 − 24) = 6.000 stuks. Resultaat = (8.000 − 6.000) × 16 = € 32.000 winst."
+},
+{
+"id": "v24.v24_2.m04",
+"t": "mc",
+"e": "F.breakeven",
+"q": "De break-evenafzet is 6.000 stuks en de verwachte afzet 8.000 stuks. Wat is de veiligheidsmarge?",
+"o": [
+"25%",
+"33,3%",
+"75%",
+"20%"
+],
+"a": 0,
+"u": "(8.000 − 6.000) / 8.000 × 100% = 25%. Je deelt door de verwachte afzet, niet door de break-evenafzet."
+},
+{
+"id": "v24.v24_2.o01",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Leg uit waarom de break-evenafzet daalt als de verkoopprijs stijgt en de kosten gelijk blijven.",
+"model": "• De dekkingsbijdrage per stuk wordt hoger (1p)\n• Er zijn dan minder stuks nodig om de constante kosten terug te verdienen (1p)",
+"pnt": 2
+},
+{
+"id": "v24.v24_2.o02",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Een ondernemer zegt: \"Als de variabele kosten per stuk stijgen, verandert de break-evenafzet niet, want de constante kosten blijven gelijk.\"\nLeg uit dat deze ondernemer ongelijk heeft.",
+"model": "• Hogere variabele kosten per stuk maken de dekkingsbijdrage per stuk kleiner (1p)\n• Er zijn dan meer stuks nodig om de constante kosten te dekken, dus de break-evenafzet stijgt (1p)",
+"pnt": 2
 },
 {
 "id": "v24.v24_2.k01",
@@ -31030,6 +31655,43 @@ LEVELS.v24.push(...[
 ],
 "a": 0,
 "u": "Hogere constante kosten, hogere break-evenafzet."
+},
+{
+"id": "v24.v24_3.m03",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Bij de verwachte afzet ligt de TO-lijn boven de TK-lijn. Wat betekent dat?",
+"o": [
+"De onderneming maakt bij die afzet winst",
+"De onderneming maakt bij die afzet verlies",
+"De onderneming zit precies op het break-evenpunt",
+"De constante kosten zijn hoger dan de omzet"
+],
+"a": 0,
+"u": "Rechts van het break-evenpunt ligt de omzet boven de kosten: winstgebied."
+},
+{
+"id": "v24.v24_3.m04",
+"t": "mc",
+"e": "F.breakeven",
+"q": "Wat gebeurt er in de break-evengrafiek als de verkoopprijs daalt?",
+"o": [
+"De TO-lijn wordt minder steil en het break-evenpunt schuift naar rechts",
+"De TK-lijn schuift omhoog en het break-evenpunt schuift naar links",
+"De TO-lijn wordt steiler en het break-evenpunt schuift naar links",
+"Er verandert niets, want de kosten blijven gelijk"
+],
+"a": 0,
+"u": "Een lagere prijs geeft minder omzet per stuk. TO en TK snijden elkaar dan bij een grotere afzet."
+},
+{
+"id": "v24.v24_3.o01",
+"t": "open",
+"e": "F.breakeven",
+"titel": "Leg uit",
+"q": "Leg uit waarom in een break-evengrafiek de lijn van de totale omzet in de oorsprong begint en de lijn van de totale kosten niet.",
+"model": "• Bij een afzet van nul is de omzet nul (1p)\n• Bij een afzet van nul zijn er wel constante kosten, dus de TK-lijn begint ter hoogte van de constante kosten (1p)",
+"pnt": 2
 },
 {
 "id": "v24.v24_3.k01",
@@ -31378,6 +32040,15 @@ LEVELS.v25.push(...[
 "u": "De vrijstelling is een percentage van de winst ná ondernemersaftrek."
 },
 {
+"id": "v25.v25_2.o01",
+"t": "open",
+"e": "B.rechtsvorm",
+"titel": "Leg uit",
+"q": "Een eenmanszaak maakt al jaren een hoge winst. De eigenaar overweegt een bv op te richten.\nLeg uit waarom dat voor de belasting voordelig kan zijn.",
+"model": "• De winst van een eenmanszaak valt in box 1, waar een hoge winst tegen een hoog tarief wordt belast (1p)\n• Een bv betaalt vennootschapsbelasting, met een lager tarief (19% en 25,8%) (1p)",
+"pnt": 2
+},
+{
 "id": "v25.v25_2.k01",
 "t": "koppel",
 "e": "B.rechtsvorm",
@@ -31560,6 +32231,15 @@ LEVELS.v25.push(...[
 ],
 "a": 0,
 "u": "Goed voor de liquiditeit."
+},
+{
+"id": "v25.v25_3.o01",
+"t": "open",
+"e": "B.rechtsvorm",
+"titel": "Leg uit",
+"q": "Leg uit waarom een preferent aandeel minder risico geeft dan een gewoon aandeel.",
+"model": "• Preferente aandeelhouders krijgen als eerste hun vaste dividend (1p)\n• Gewone aandeelhouders krijgen pas wat er daarna overblijft, dus hun dividend schommelt meer (1p)",
+"pnt": 2
 },
 {
 "id": "v25.v25_3.k01",
@@ -33644,6 +34324,43 @@ LEVELS.v30.push(...[
 "u": "500.000 − 300.000 − 150.000."
 },
 {
+"id": "v30.v30_1.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "Een onderneming koopt een bestelbus op rekening. Wat verandert er op de balans?",
+"o": [
+"De vaste activa en de crediteuren stijgen",
+"De vaste activa stijgen en de liquide middelen dalen",
+"Het eigen vermogen stijgt",
+"Alleen de winst-en-verliesrekening verandert"
+],
+"a": 0,
+"u": "Op rekening kopen betekent nog niet betalen: er komt een bezit bij en een schuld aan de leverancier."
+},
+{
+"id": "v30.v30_1.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Brutoresultaat € 200.000, bedrijfskosten € 120.000, interestkosten € 20.000, belasting 25% van het resultaat vóór belasting. Wat is het nettoresultaat?",
+"o": [
+"€ 45.000",
+"€ 60.000",
+"€ 80.000",
+"€ 15.000"
+],
+"a": 0,
+"u": "Bedrijfsresultaat = 200.000 − 120.000 = 80.000. Vóór belasting: 80.000 − 20.000 = 60.000. Na belasting: 60.000 × 0,75 = € 45.000."
+},
+{
+"id": "v30.v30_1.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Leg uit waarom een balans een momentopname is en een winst-en-verliesrekening niet.",
+"model": "• Een balans laat de bezittingen en het vermogen op één moment zien (1p)\n• Een winst-en-verliesrekening laat de opbrengsten en kosten over een hele periode zien (1p)",
+"pnt": 2
+},
+{
 "id": "v30.v30_1.k01",
 "t": "koppel",
 "e": "F.planning",
@@ -33829,6 +34546,43 @@ LEVELS.v30.push(...[
 "u": "Ontvangsten naar voren halen."
 },
 {
+"id": "v30.v30_2.m03",
+"t": "mc",
+"e": "A.liquid",
+"q": "Beginsaldo € 5.000, ontvangsten € 42.000, uitgaven € 50.000. Wat is het eindsaldo liquide middelen?",
+"o": [
+"€ 3.000 negatief",
+"€ 3.000 positief",
+"€ 8.000 negatief",
+"€ 97.000 positief"
+],
+"a": 0,
+"u": "5.000 + 42.000 − 50.000 = −3.000: een tekort."
+},
+{
+"id": "v30.v30_2.m04",
+"t": "mc",
+"e": "A.liquid",
+"q": "Een onderneming lost in maart € 10.000 af op een lening. Waar staat dit bedrag?",
+"o": [
+"Alleen in de liquiditeitsbegroting, als uitgave",
+"Alleen in de resultatenbegroting, als kosten",
+"In beide begrotingen",
+"In geen van beide"
+],
+"a": 0,
+"u": "Een aflossing is een uitgave, maar geen kosten. De interest over de lening is wel kosten."
+},
+{
+"id": "v30.v30_2.o01",
+"t": "open",
+"e": "A.liquid",
+"titel": "Leg uit",
+"q": "Een webwinkel verkoopt in november veel op rekening. De klanten betalen na twee maanden.\nLeg uit waarom de webwinkel in november toch een liquiditeitstekort kan krijgen, ook al is de omzet hoog.",
+"model": "• De verkopen op rekening leveren in november nog geen ontvangsten op (1p)\n• De inkopen en andere uitgaven voor die verkopen moeten wel al betaald worden (1p)",
+"pnt": 2
+},
+{
 "id": "v30.v30_2.k01",
 "t": "koppel",
 "e": "A.liquid",
@@ -33956,6 +34710,43 @@ LEVELS.v30.push(...[
 ],
 "a": 0,
 "u": "600.000 / 100.000 = 6 keer per jaar."
+},
+{
+"id": "v30.v30_3.m03",
+"t": "mc",
+"e": "G.kengetal",
+"q": "Winkel A heeft een omzet van € 900.000 op 300 m². Winkel B heeft een omzet van € 1.000.000 op 400 m². Welke winkel heeft de hoogste omzet per m²?",
+"o": [
+"Winkel A, € 3.000 per m²",
+"Winkel B, € 2.500 per m²",
+"Ze zijn gelijk",
+"Dat kun je niet berekenen"
+],
+"a": 0,
+"u": "A: 900.000 / 300 = € 3.000. B: 1.000.000 / 400 = € 2.500."
+},
+{
+"id": "v30.v30_3.m04",
+"t": "mc",
+"e": "G.kengetal",
+"q": "De omloopsnelheid van de voorraad daalt van 8 naar 6. Wat betekent dat?",
+"o": [
+"De voorraad ligt gemiddeld langer in het magazijn",
+"De voorraad ligt gemiddeld korter in het magazijn",
+"De omzet is gestegen",
+"De onderneming heeft minder voorraad"
+],
+"a": 0,
+"u": "Een lagere omloopsnelheid: de voorraad wordt minder vaak per jaar verkocht, dus hij ligt langer op de plank."
+},
+{
+"id": "v30.v30_3.o01",
+"t": "open",
+"e": "G.kengetal",
+"titel": "Leg uit",
+"q": "Een supermarktketen meet het aantal klachten per 1.000 klanten.\nLeg uit waarom deze KPI pas zinvol is als je hem vergelijkt. Noem ook waarmee je hem kunt vergelijken.",
+"model": "• Eén getal zegt niet of de prestatie goed of slecht is (1p)\n• Vergelijken met bijvoorbeeld de norm, een vorige periode of een concurrent (1p)",
+"pnt": 2
 },
 {
 "id": "v30.v30_3.k01",
@@ -34103,6 +34894,43 @@ LEVELS.v31.push(...[
 "u": "400.000 − 250.000."
 },
 {
+"id": "v31.v31_1.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "Op de beginbalans staat € 12.000 crediteuren. Wat betekent dit voor de liquiditeitsbegroting?",
+"o": [
+"In het nieuwe jaar wordt dit bedrag aan leveranciers betaald: een uitgave",
+"In het nieuwe jaar wordt dit bedrag ontvangen: een ontvangst",
+"Het zijn kosten in de resultatenbegroting",
+"Niets, het hoort bij het vorige jaar"
+],
+"a": 0,
+"u": "Crediteuren zijn schulden aan leveranciers die nog betaald moeten worden."
+},
+{
+"id": "v31.v31_1.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Een starter investeert € 80.000 in een pand en € 20.000 in inventaris. Ze financiert met € 30.000 eigen geld en een hypotheek van € 70.000. Hoe groot is het balanstotaal van de openingsbalans?",
+"o": [
+"€ 100.000",
+"€ 80.000",
+"€ 130.000",
+"€ 200.000"
+],
+"a": 0,
+"u": "Debet: 80.000 + 20.000 = 100.000. Credit: 30.000 + 70.000 = 100.000."
+},
+{
+"id": "v31.v31_1.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Op de beginbalans staat de post \"nog te ontvangen interest\" van € 2.000.\nLeg uit wat dit betekent voor de liquiditeitsbegroting en voor de resultatenbegroting van het nieuwe jaar.",
+"model": "• De € 2.000 komt in het nieuwe jaar binnen, dus het is een ontvangst in de liquiditeitsbegroting (1p)\n• Het is een opbrengst van het vorige jaar, dus het staat niet als opbrengst in de resultatenbegroting van het nieuwe jaar (1p)",
+"pnt": 2
+},
+{
 "id": "v31.v31_1.k01",
 "t": "koppel",
 "e": "F.planning",
@@ -34232,6 +35060,43 @@ LEVELS.v31.push(...[
 "u": "Opbrengst in december, ontvangst in januari."
 },
 {
+"id": "v31.v31_2.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "De afschrijving op machines is € 15.000. Waar staat dit bedrag?",
+"o": [
+"Alleen in de resultatenbegroting",
+"Alleen in de liquiditeitsbegroting",
+"In beide begrotingen",
+"In geen van beide"
+],
+"a": 0,
+"u": "Afschrijving is wel kosten, maar er gaat geen geld de deur uit."
+},
+{
+"id": "v31.v31_2.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Begrote winst € 40.000, afschrijvingen € 10.000, een investering van € 60.000. Verder zijn er geen verschillen tussen kosten en uitgaven of opbrengsten en ontvangsten. Hoeveel veranderen de liquide middelen?",
+"o": [
+"Ze dalen met € 10.000",
+"Ze stijgen met € 40.000",
+"Ze dalen met € 20.000",
+"Ze stijgen met € 50.000"
+],
+"a": 0,
+"u": "40.000 + 10.000 (afschrijving is geen uitgave) − 60.000 (investering is wel een uitgave) = −10.000."
+},
+{
+"id": "v31.v31_2.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Een eenmanszaak begroot een winst van € 50.000, maar de liquiditeitsbegroting laat een tekort zien.\nLeg met twee oorzaken uit hoe dat kan.",
+"model": "• Eén oorzaak, bijvoorbeeld: een investering of aflossing is wel een uitgave, maar geen kosten (1p)\n• Een tweede oorzaak, bijvoorbeeld: privéopnamen van de eigenaar, of verkopen op rekening die pas later worden ontvangen (1p)",
+"pnt": 2
+},
+{
 "id": "v31.v31_2.k01",
 "t": "koppel",
 "e": "F.planning",
@@ -34345,6 +35210,43 @@ LEVELS.v31.push(...[
 ],
 "a": 0,
 "u": "De begrotingen sluiten op elkaar aan."
+},
+{
+"id": "v31.v31_3.m03",
+"t": "mc",
+"e": "F.planning",
+"q": "Eigen vermogen begin € 150.000, begrote winst € 30.000, privéopnamen € 25.000. Wat is het eigen vermogen op de begrote eindbalans?",
+"o": [
+"€ 155.000",
+"€ 180.000",
+"€ 125.000",
+"€ 205.000"
+],
+"a": 0,
+"u": "150.000 + 30.000 − 25.000 = € 155.000."
+},
+{
+"id": "v31.v31_3.m04",
+"t": "mc",
+"e": "F.planning",
+"q": "Lening begin € 100.000, aflossing € 10.000, interest € 4.000. Welk bedrag staat er op de begrote eindbalans?",
+"o": [
+"€ 90.000",
+"€ 86.000",
+"€ 96.000",
+"€ 104.000"
+],
+"a": 0,
+"u": "Alleen de aflossing verlaagt de lening. Interest zijn kosten en verandert de schuld niet."
+},
+{
+"id": "v31.v31_3.o01",
+"t": "open",
+"e": "F.planning",
+"titel": "Leg uit",
+"q": "Bij het opstellen van de begrote eindbalans is de debetkant € 5.000 hoger dan de creditkant.\nLeg uit wat dit betekent en noem een mogelijke oorzaak.",
+"model": "• Er zit een fout in een van de begrotingen, want debet en credit moeten gelijk zijn (1p)\n• Een mogelijke oorzaak, bijvoorbeeld een rekenfout of een post die maar aan één kant van de balans is verwerkt (1p)",
+"pnt": 2
 },
 {
 "id": "v31.v31_3.k01",
@@ -35869,6 +36771,43 @@ LEVELS.v34.push(...[
 "u": "55.000 − 40.000."
 },
 {
+"id": "v34.v34_1.m03",
+"t": "mc",
+"e": "G.extern",
+"q": "Een klant betaalt in december € 1.200 voor een abonnement van januari tot en met december volgend jaar. Wanneer is dit een opbrengst?",
+"o": [
+"Volgend jaar, als de prestatie wordt geleverd",
+"Dit jaar, omdat het geld nu binnenkomt",
+"De helft dit jaar en de helft volgend jaar",
+"Nooit, het is een schuld"
+],
+"a": 0,
+"u": "Realisatiebeginsel: een opbrengst neem je als de prestatie geleverd is. Tot die tijd is het vooruitontvangen (een schuld)."
+},
+{
+"id": "v34.v34_1.m04",
+"t": "mc",
+"e": "G.extern",
+"q": "In december blijkt dat een klant failliet is en een vordering van € 20.000 niet zal betalen. Wat moet de onderneming doen?",
+"o": [
+"Het verlies nu nemen in de winst-en-verliesrekening",
+"Wachten tot het faillissement is afgewikkeld",
+"Het verlies volgend jaar nemen",
+"Het alleen in de toelichting vermelden"
+],
+"a": 0,
+"u": "Voorzichtigheid: verliezen neem je zodra ze bekend zijn."
+},
+{
+"id": "v34.v34_1.o01",
+"t": "open",
+"e": "G.extern",
+"titel": "Leg uit",
+"q": "Leg uit waarom een vooruitontvangen bedrag door het realisatiebeginsel niet als opbrengst in de winst-en-verliesrekening van dit jaar staat.",
+"model": "• Een opbrengst neem je pas als de prestatie geleverd is (1p)\n• Bij een vooruitontvangen bedrag is de prestatie nog niet geleverd, dus het staat als schuld op de balans (1p)",
+"pnt": 2
+},
+{
 "id": "v34.v34_1.k01",
 "t": "koppel",
 "e": "G.extern",
@@ -35981,6 +36920,43 @@ LEVELS.v34.push(...[
 ],
 "a": 0,
 "u": "350.000 × 0,75."
+},
+{
+"id": "v34.v34_2.m03",
+"t": "mc",
+"e": "G.extern",
+"q": "Welke post vind je in een functionele, maar niet in een categoriale winst-en-verliesrekening?",
+"o": [
+"Verkoopkosten",
+"Lonen en salarissen",
+"Afschrijvingen",
+"Belasting"
+],
+"a": 0,
+"u": "Functioneel deel je de kosten in naar functie: kostprijs van de omzet, verkoopkosten en algemene beheerskosten."
+},
+{
+"id": "v34.v34_2.m04",
+"t": "mc",
+"e": "G.extern",
+"q": "Omzet € 2.000.000, kostprijs van de omzet € 1.200.000, verkoopkosten € 300.000, algemene beheerskosten € 200.000. Wat is het bedrijfsresultaat?",
+"o": [
+"€ 300.000",
+"€ 800.000",
+"€ 500.000",
+"€ 600.000"
+],
+"a": 0,
+"u": "Brutomarge = 2.000.000 − 1.200.000 = 800.000. Bedrijfsresultaat = 800.000 − 300.000 − 200.000 = € 300.000."
+},
+{
+"id": "v34.v34_2.o01",
+"t": "open",
+"e": "G.extern",
+"titel": "Leg uit",
+"q": "Een belegger wil weten hoeveel een onderneming in totaal aan personeelskosten heeft.\nLeg uit welk model van de winst-en-verliesrekening hij daarvoor het best kan gebruiken.",
+"model": "• Het categoriale model (1p)\n• Daarin zijn de kosten naar soort ingedeeld, dus lonen en sociale lasten staan als aparte posten (1p)",
+"pnt": 2
 },
 {
 "id": "v34.v34_2.k01",
@@ -36124,6 +37100,29 @@ LEVELS.v34.push(...[
 ],
 "a": 0,
 "u": "Vergelijken van de operationele prestaties."
+},
+{
+"id": "v34.v34_3.m03",
+"t": "mc",
+"e": "G.kengetal",
+"q": "Het bedrijfsresultaat is € 500.000 en de afschrijvingen zijn € 200.000. Wat is de EBITDA?",
+"o": [
+"€ 700.000",
+"€ 300.000",
+"€ 500.000",
+"€ 200.000"
+],
+"a": 0,
+"u": "EBIT is het bedrijfsresultaat. EBITDA = EBIT + afschrijvingen = 500.000 + 200.000."
+},
+{
+"id": "v34.v34_3.o01",
+"t": "open",
+"e": "G.kengetal",
+"titel": "Leg uit",
+"q": "Leg uit waarom een onderneming met een hoge EBITDA toch in financiële problemen kan komen.",
+"model": "• EBITDA houdt geen rekening met interest, aflossingen en belasting, die wel betaald moeten worden (1p)\n• EBITDA houdt ook geen rekening met afschrijvingen: machines en gebouwen moeten ooit vervangen worden (1p)",
+"pnt": 2
 },
 {
 "id": "v34.v34_3.k01",

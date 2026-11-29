@@ -47,13 +47,14 @@ welkom(){
     <ul class="usp"><li>Hoofdstuk voor hoofdstuk</li><li>Havo en vwo</li><li>Je voortgang blijft bewaard</li></ul></div></div></section>
    <div class="wrap" id="aanmelden" style="max-width:1000px"><div class="welkom-grid">
    <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
-    <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
-    <label class="label">Je klas</label><select id="wKlas">${opties}</select>
+    <label class="label" for="wNaam">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
+    <label class="label" for="wKlas">Je klas</label><select id="wKlas">${opties}</select>
+    <label class="label" for="wGroep">Lesgroep <span class="zacht">(alleen als je docent dat vraagt, bijv. 5H2)</span></label><input type="text" id="wGroep" autocapitalize="characters" maxlength="12">
     <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
    ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je speler-ID en herstelcode in. Je voortgang komt terug.</p>
-    <label class="label">Speler-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. H5-K7QD">
-    <label class="label">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
+    <label class="label" for="hId">Speler-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. H5-K7QD">
+    <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
     <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">De voortgang staat alleen op dit apparaat.</p></div>`}</div>
    <p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad: open de link in Safari, tik op het deel-icoon en kies "Zet op beginscherm". Open de app daarna altijd vanaf het beginscherm.</p></div>${VOET()}`;
@@ -109,6 +110,7 @@ home(){
      <h2>${esc(vw.naam)}</h2>
      <p>${vl?`Volgende level: <b>${esc(vl.naam)}</b> · ${esc(vl.kort)}`:'Bekijk je levels en de eindtoets.'}</p>
      <span class="knop">${vl?'Verder oefenen':'Naar '+vw.naam}</span></button>
+    ${typeof opdrachtenKaart==='function'?opdrachtenKaart():''}
     ${perDomein}
    </main>
    <aside class="rechts">
@@ -195,6 +197,7 @@ account(){
   return `<div class="wrap" style="max-width:640px">${kop('Account','go(\'home\')')}
    <div class="kaart"><p style="margin-top:0"><b>${esc(S.naam)}</b> · ${esc(S.klas)}</p>
     ${S.alles?`<label class="label">Docentaccount: bekijk als klas</label><select onchange="S.klas=this.value;bewaar();go('account')">${KLASSEN.map(k=>`<option${k===S.klas?' selected':''}>${k}</option>`).join('')}</select>`:''}
+    ${typeof lesgroepVeld==='function'&&serverModus()?lesgroepVeld():''}
     <p class="zacht" style="margin-bottom:2px">Speler-ID</p><div class="code">${esc(S.id||'–')}</div>
     <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>
     <p id="syncStat" style="margin-top:12px">${st}</p>
@@ -206,7 +209,7 @@ account(){
 },
 docent(){
   return `<div class="wrap">${kop('Docent','go(\'home\')')}<div class="kaart" style="max-width:420px">
-   ${serverModus()?`<label class="label" style="margin-top:0">Docentcode</label><input type="password" id="dCode" inputmode="numeric">
+   ${serverModus()?`<label class="label" for="dCode" style="margin-top:0">Docentcode</label><input type="password" id="dCode" inputmode="numeric">
    <div class="voet"><button class="knop" onclick="laadDocent()">Open overzicht</button></div>`:`<p style="margin-top:0">Het klassenoverzicht werkt zodra de server is gekoppeld. Nu zie je alleen dit apparaat.</p><button class="knop" onclick="toonDocent({spelers:[samenvatLokaal()]})">Toon dit apparaat</button>`}</div><div id="dOut"></div></div>`;
 }
 };
@@ -218,7 +221,7 @@ async function nieuwAccount(){
   if(accountBezig) return;                       // nog een tik terwijl de server bezig is: negeren
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in'); return }
-  const st=nieuweStaat(); st.naam=naam; st.klas=klas;
+  const st=nieuweStaat(); st.naam=naam; st.klas=klas; if($('#wGroep')&&typeof groepNorm==='function') st.groep=groepNorm($('#wGroep').value);
   if(serverModus()){
     accountBezig=true; const knop=$('#wMaak'); if(knop){ knop.disabled=true; knop.textContent='Account wordt gemaakt… even geduld' }
     try{
@@ -234,7 +237,7 @@ async function nieuwAccount(){
 async function herstelAccount(){
   const id=$('#hId').value.trim().toUpperCase(), code=$('#hCode').value.trim();
   if(!id||!/^\d{6}$/.test(code)){ melding('Vul je speler-ID en de 6 cijfers in'); return }
-  try{ const j=await api('herstel',{id,code}); S=Object.assign(nieuweStaat(),j.staat); S.id=id; S.code=code; neemWeesMee(); bewaar(false); zetThema(); melding('Welkom terug, je voortgang is hersteld!'); go('home') }
+  try{ const j=await api('herstel',{id,code}); if(j.opdrachten&&typeof zetOpdrachten==='function') zetOpdrachten(j.opdrachten); S=Object.assign(nieuweStaat(),j.staat); S.id=id; S.code=code; neemWeesMee(); bewaar(false); zetThema(); melding('Welkom terug, je voortgang is hersteld!'); go('home') }
   catch(e){ melding(e.message,4000) }
 }
 function exportBestand(){
@@ -446,7 +449,7 @@ function samenvatLokaal(){ return samenvat(S) }
 function samenvat(s){ // zelfde berekening als op de server
   const dom={}; DOMEINEN.forEach(d=>{ const sc=Object.keys(EINDTERMEN).filter(k=>EINDTERMEN[k].d===d.id).map(k=>{const et=(s.et||{})[k]; if(!et||et.r.length<3) return null; let a=0,w=0; et.r.forEach((x,i)=>{a+=x*(i+1);w+=i+1}); return Math.round(a/w*100)}).filter(x=>x!==null); dom[d.id]=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null });
   const fout={}; Object.entries(s.vr||{}).forEach(([k,r])=>{ if(r.f) fout[k]=r.f });
-  return {id:s.id,naam:s.naam,klas:s.klas,code:s.code,laatst:s.upd,tijd:s.tijd||0,tijdWeek:(s.week||{})[weekId()]||0,xp:s.xp||0,lv:s.lv||{},toets:s.toets||{},dom,fout,et:s.et||{},vr:s.vr||{},week:s.week||{},dag:s.dag||{},nk:(s.kaarten||[]).length,badges:s.badges||[],sprint:s.sprint||null,herhaal:(s.herhaal||[]).length,aangemaakt:s.aangemaakt||0,munten:(s.mVerd||0)-(s.mUit||0)};
+  return {id:s.id,naam:s.naam,klas:s.klas,groep:s.groep||'',code:s.code,laatst:s.upd,tijd:s.tijd||0,tijdWeek:(s.week||{})[weekId()]||0,xp:s.xp||0,lv:s.lv||{},toets:s.toets||{},dom,fout,et:s.et||{},vr:s.vr||{},week:s.week||{},dag:s.dag||{},nk:(s.kaarten||[]).length,badges:s.badges||[],sprint:s.sprint||null,herhaal:(s.herhaal||[]).length,aangemaakt:s.aangemaakt||0,munten:(s.mVerd||0)-(s.mUit||0)};
 }
 async function laadDocent(){ const c=$('#dCode').value.trim(); try{ const j=await api('overzicht',{docentcode:c}); toonDocent(j) }catch(e){ melding(e.message,4000) } }
 let D=null, dKlas='alle', dSort='week';

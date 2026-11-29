@@ -87,6 +87,11 @@ In welke volgorde gaan de ondernemersaftrek en de mkb-winstvrijstelling van de w
 - Ze worden tegelijk over de hele winst berekend
 - Alleen een bv krijgt deze aftrekposten
 > De vrijstelling is een percentage van de winst ná ondernemersaftrek.
+### OPEN
+Een eenmanszaak maakt al jaren een hoge winst. De eigenaar overweegt een bv op te richten.
+Leg uit waarom dat voor de belasting voordelig kan zijn.
+• De winst van een eenmanszaak valt in box 1, waar een hoge winst tegen een hoog tarief wordt belast (1p)
+• Een bv betaalt vennootschapsbelasting, met een lager tarief (19% en 25,8%) (1p)
 
 ## § 22.4 / 25.3 | Winstverdeling
 onderwerp: B.rechtsvorm
@@ -117,3 +122,7 @@ Waarom kiest een nv voor stockdividend in plaats van dividend in contanten?
 - Daardoor daalt het eigen vermogen
 - Aandeelhouders betalen dan nooit belasting
 > Goed voor de liquiditeit.
+### OPEN
+Leg uit waarom een preferent aandeel minder risico geeft dan een gewoon aandeel.
+• Preferente aandeelhouders krijgen als eerste hun vaste dividend (1p)
+• Gewone aandeelhouders krijgen pas wat er daarna overblijft, dus hun dividend schommelt meer (1p)

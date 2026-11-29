@@ -29,6 +29,25 @@ Wat gebeurt er met de totale variabele kosten als de afzet verdubbelt?
 - Die halveren
 - Die stijgen met de constante kosten
 > Proportioneel variabel.
+### MC
+De afzet stijgt van 10.000 naar 12.000 stuks. Wat gebeurt er met de constante kosten per stuk?
+* Die dalen
+- Die stijgen
+- Die blijven gelijk
+- Die worden nul
+> De constante kosten blijven in totaal gelijk, maar worden over meer stuks verdeeld.
+### MC
+Constante kosten € 200.000, normale productie 40.000 stuks, variabele kosten € 6 per stuk. Wat is de integrale kostprijs?
+* € 11
+- € 5
+- € 6
+- € 16
+> C/N + V/W = 200.000 / 40.000 + 6 = 5 + 6 = € 11.
+### OPEN
+Een fietsenfabriek gaat volgend jaar meer fietsen maken en verkopen. De variabele kosten per fiets blijven gelijk.
+Leg uit waarom de gemiddelde totale kosten per fiets dan dalen.
+• De constante kosten blijven in totaal gelijk (1p)
+• Ze worden over meer fietsen verdeeld, dus de constante kosten per fiets dalen (1p)
 
 ## § 21.2 / 24.2 | Break-evenanalyse
 onderwerp: F.breakeven
@@ -58,6 +77,29 @@ Wat gebeurt er met de break-evenafzet als de verkoopprijs stijgt en de kosten ge
 - Die blijft gelijk
 - Die wordt nul
 > Hogere dekkingsbijdrage per stuk.
+### MC
+Verkoopprijs € 40, variabele kosten € 24 per stuk, constante kosten € 96.000. De afzet is 8.000 stuks. Wat is het resultaat?
+* € 32.000 winst
+- € 128.000 winst
+- € 64.000 winst
+- € 32.000 verlies
+> Break-evenafzet = 96.000 / (40 − 24) = 6.000 stuks. Resultaat = (8.000 − 6.000) × 16 = € 32.000 winst.
+### MC
+De break-evenafzet is 6.000 stuks en de verwachte afzet 8.000 stuks. Wat is de veiligheidsmarge?
+* 25%
+- 33,3%
+- 75%
+- 20%
+> (8.000 − 6.000) / 8.000 × 100% = 25%. Je deelt door de verwachte afzet, niet door de break-evenafzet.
+### OPEN
+Leg uit waarom de break-evenafzet daalt als de verkoopprijs stijgt en de kosten gelijk blijven.
+• De dekkingsbijdrage per stuk wordt hoger (1p)
+• Er zijn dan minder stuks nodig om de constante kosten terug te verdienen (1p)
+### OPEN
+Een ondernemer zegt: "Als de variabele kosten per stuk stijgen, verandert de break-evenafzet niet, want de constante kosten blijven gelijk."
+Leg uit dat deze ondernemer ongelijk heeft.
+• Hogere variabele kosten per stuk maken de dekkingsbijdrage per stuk kleiner (1p)
+• Er zijn dan meer stuks nodig om de constante kosten te dekken, dus de break-evenafzet stijgt (1p)
 
 ## § 21.3 / 24.3 | Grafieken van de break-evenanalyse
 onderwerp: F.breakeven
@@ -86,3 +128,21 @@ Wat gebeurt er met de TK-lijn als de constante kosten stijgen?
 - De TO-lijn schuift omhoog
 - Het break-evenpunt gaat naar links
 > Hogere constante kosten, hogere break-evenafzet.
+### MC
+Bij de verwachte afzet ligt de TO-lijn boven de TK-lijn. Wat betekent dat?
+* De onderneming maakt bij die afzet winst
+- De onderneming maakt bij die afzet verlies
+- De onderneming zit precies op het break-evenpunt
+- De constante kosten zijn hoger dan de omzet
+> Rechts van het break-evenpunt ligt de omzet boven de kosten: winstgebied.
+### MC
+Wat gebeurt er in de break-evengrafiek als de verkoopprijs daalt?
+* De TO-lijn wordt minder steil en het break-evenpunt schuift naar rechts
+- De TK-lijn schuift omhoog en het break-evenpunt schuift naar links
+- De TO-lijn wordt steiler en het break-evenpunt schuift naar links
+- Er verandert niets, want de kosten blijven gelijk
+> Een lagere prijs geeft minder omzet per stuk. TO en TK snijden elkaar dan bij een grotere afzet.
+### OPEN
+Leg uit waarom in een break-evengrafiek de lijn van de totale omzet in de oorsprong begint en de lijn van de totale kosten niet.
+• Bij een afzet van nul is de omzet nul (1p)
+• Bij een afzet van nul zijn er wel constante kosten, dus de TK-lijn begint ter hoogte van de constante kosten (1p)

@@ -13,6 +13,7 @@ Elk bestand is één hoofdstuk van Economie Integraal (havo of vwo). Formaat (zi
   ### UITLEG Kopje                           -> tekst
   ### BEGRIPPEN                              -> regels 'Begrip = omschrijving'
   ### MC                                     -> vraagtekst, dan '* juist', '- fout' (3x) en '> uitleg'
+  ### OPEN                                   -> 'leg uit'-vraag: vraagtekst, dan per scorepunt '• element (1p)' en eventueel '> uitleg'
 
 Per paragraaf wordt één level gemaakt. De vragen zijn: de eigen meerkeuzevragen, begrippenvragen (koppelen en
 'welk begrip hoort hierbij') en een paar oefenopgaven en examenvragen van de gekoppelde leerdoelen.
@@ -58,7 +59,7 @@ def lees(pad):
         eerste, _, body = p.partition('\n')
         mm = re.match(r'§\s*([\w.-]+)(?:\s*/\s*([\w.-]+))?\s*\|\s*(.+)', eerste.strip())
         if not mm: raise SystemExit(f'{pad}: paragraafkop onleesbaar: {eerste}')
-        par = {'nr': mm.group(1), 'vnr': mm.group(2), 'titel': mm.group(3).strip(), 'uitleg': [], 'begrippen': [], 'mc': []}
+        par = {'nr': mm.group(1), 'vnr': mm.group(2), 'titel': mm.group(3).strip(), 'uitleg': [], 'begrippen': [], 'mc': [], 'open': []}
         meta, *delen = re.split(r'^### ', body, flags=re.M)
         for r in meta.split('\n'):
             mm = re.match(r'^(\w+):\s*(.*)$', r.strip())
@@ -81,6 +82,22 @@ def lees(pad):
                     elif s: q.append(s)
                 if juist is None or len(opties) < 2: raise SystemExit(f'{pad} §{par["nr"]}: MC zonder juist antwoord: {q[:1]}')
                 par['mc'].append({'q': '\n'.join(q), 'o': opties, 'a': juist, 'u': u})
+            elif k.startswith('OPEN'):
+                # open vraag die de leerling zelf nakijkt: vraagtekst, dan scorepunten '• … (1p)', eventueel '> uitleg'
+                q, model, u, pnt = [], [], '', 0
+                for r in inh.split('\n'):
+                    s = r.strip()
+                    if s.startswith('•'):
+                        m2 = re.search(r'\((\d)p?\)\s*$', s)
+                        if not m2: raise SystemExit(f'{pad} §{par["nr"]}: scorepunt zonder (1p): {s}')
+                        pnt += int(m2.group(1)); model.append(s)
+                    elif s.startswith('> '): u += (' ' if u else '') + s[2:].strip()
+                    elif s and not model: q.append(s)
+                    elif s: model.append(s)
+                if not q or not pnt: raise SystemExit(f'{pad} §{par["nr"]}: OPEN zonder vraag of scorepunten')
+                v = {'q': '\n'.join(q), 'model': '\n'.join(model), 'pnt': pnt}
+                if u: v['u'] = u
+                par['open'].append(v)
         h['par'].append(par)
     return h
 
@@ -122,6 +139,7 @@ def main():
                 ooks.append(ook)
             p['_b'] = p['begrippen'] + [b for o in ooks for b in o['begrippen']]
             p['_mc'] = p['mc'] + [m for o in ooks for m in o['mc']]
+            p['_open'] = p['open'] + [m for o in ooks for m in o['open']]
             p['_uitleg'] = p['uitleg'] + [u for o in ooks for u in o['uitleg'] if u not in p['uitleg']]
             alle_b += p['_b']
         for p in h['par']:
@@ -131,6 +149,8 @@ def main():
             vr = []
             for i, m in enumerate(p['_mc'], 1):
                 vr.append({'id': f'{lid}.m{i:02d}', 't': 'mc', 'e': e, 'q': m['q'], 'o': m['o'], 'a': m['a'], 'u': m['u']})
+            for i, m in enumerate(p['_open'], 1):
+                vr.append(dict({'id': f'{lid}.o{i:02d}', 't': 'open', 'e': e, 'titel': 'Leg uit'}, **m))
             bg = p['_b']
             for b, o in bg: begrippen.setdefault(d, {})[b] = o
             # koppelvragen: per drie begrippen

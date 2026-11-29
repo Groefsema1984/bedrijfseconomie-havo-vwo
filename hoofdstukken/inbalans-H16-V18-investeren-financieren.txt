@@ -116,6 +116,11 @@ Waarom wil een bank dat een starter zelf ook eigen vermogen inbrengt?
 - Omdat de bank dan geen interest hoeft te ontvangen
 - Omdat de wet dat verplicht
 > Eigen vermogen is de buffer voor de schuldeisers.
+### OPEN
+Een bank kijkt bij een kredietaanvraag naar de solvabiliteit van de onderneming.
+Leg uit waarom.
+• De solvabiliteit laat zien hoe groot het eigen vermogen is ten opzichte van het vreemd vermogen (1p)
+• Hoe meer eigen vermogen, hoe meer verlies de onderneming kan opvangen voordat de bank geld verliest (1p)
 
 ## § 16.5 / 18.5 | Vraag en aanbod vermogensmarkt
 onderwerp: D.financ
