@@ -23,7 +23,7 @@ function sgVoor(s){
     const nu=sgTijd(s,0,7), eerder=sgTijd(s,7,21)/3;
     if(eerder>=SG.minderMin&&nu<eerder*SG.minderDeel) uit.push({k:'oranje', ic:'🟠', t:`oefent minder: ${sgMin(nu)} min deze week, normaal ${sgMin(eerder)} min`, w:300});
   }
-  const pt=Object.entries(s.pt||{}).map(([key,r])=>({key,c:r.l!=null?r.l:r.b})).filter(x=>x.c!=null&&x.c<5.5);
+  const pt=Object.entries(s.pt||{}).map(([key,r])=>{ const n=r.l!=null?r.l:r.b; const tot=r.tot||(typeof SITE!=='undefined'&&SITE.ptAantal?PROEF_N:0); return {key,c:n==null?null:tot?Math.round(n/tot*100)/10:n} })   // mavo: aantal goed van tot (SITE.ptAantal), havo/vwo: cijfer.filter(x=>x.c!=null&&x.c<5.5);
   if(pt.length) uit.push({k:'oranje', ic:'🟠', t:'proeftoets onvoldoende: '+pt.slice(0,3).map(x=>`${sgNaamPt(x.key)} (${String(x.c).replace('.',',')})`).join(', ')+(pt.length>3?' en meer':''), w:200+pt.length});
   const zwak=Object.entries(s.et||{}).map(([c,et])=>({c,v:etPct(et)})).filter(x=>x.v!=null&&x.v<SG.zwakScore).sort((a,b)=>a.v-b.v);
   if(zwak.length>=SG.zwakN) uit.push({k:'oranje', ic:'🟠', t:`loopt vast op ${zwak.length} onderwerpen, zoals `+zwak.slice(0,2).map(x=>esc((EINDTERMEN[x.c]||{}).t||x.c)).join(' en '), w:150+zwak.length, html:1});
