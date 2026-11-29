@@ -1,0 +1,3 @@
+/* ===== Gedeelde stijlen (map gedeeld/, in alle oefensites gelijk) ===== */
+.t5balk{display:block;height:6px;border-radius:3px;background:var(--bg);margin:5px 0 3px;overflow:hidden}
+.t5balk i{display:block;height:100%;background:var(--acc);border-radius:3px}

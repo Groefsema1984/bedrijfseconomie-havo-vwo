@@ -2,6 +2,8 @@
 // Haalt alle leerlingen op via de server (actie 'overzicht') en toont ze in tabbladen.
 // Werkt ook met een oudere server: velden die ontbreken worden overgeslagen.
 let dTab='overzicht', dSel=null, dWereld='alle';
+// extra tabbladen uit de gedeelde modules: {id, t: knoptekst, f: functie(spelers) -> html, na: id van de tab waarachter hij komt}
+const DOC_TABS=[];
 const DOC_KEY='ecohv-docent';
 
 SCHERMEN.docent = function(){
@@ -60,6 +62,7 @@ function tekenDocent(){
   const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
   const tabs=[['overzicht','Overzicht'],['klas','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
   if(typeof dSamenvatting==='function') tabs.push(['samenvat','📄 Samenvatting']);
+  DOC_TABS.forEach(t=>{ const i=t.na?tabs.findIndex(x=>x[0]===t.na):-1; if(i>=0) tabs.splice(i+1,0,[t.id,t.t]); else tabs.push([t.id,t.t]) });
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
     <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
     ${tabs.map(([k,t])=>`<button class="knop ${dTab===k&&!dSel?'':'zacht'}" style="min-height:44px;padding:8px 14px" onclick="dTab='${k}';dSel=null;tekenDocent()">${t}</button>`).join('')}
@@ -71,7 +74,7 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab](sp);
+  else inhoud = ({overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab]||(DOC_TABS.find(t=>t.id===dTab)||{}).f||dOverzicht)(sp);
   o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 
