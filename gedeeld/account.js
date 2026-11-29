@@ -33,7 +33,7 @@ async function uitloggen(){
 }
 
 // Alles open in de docentweergave en voor een docentaccount
-const allesOpen = () => !!(S&&(S.demo||S.alles));
+const allesOpen = () => !!(S&&(S.demo||S.alles||gsMaster()));   // gsMaster: master-ontwikkelaarsinlog (master.js)
 const _levelOpenW=levelOpen; levelOpen=function(w,i){ return allesOpen()||_levelOpenW(w,i) };
 const _toetsOpenW=toetsOpen; toetsOpen=function(w){ return allesOpen()||_toetsOpenW(w) };
 function wisselDocKlas(klas){ if(!S||!S.alles) return; S.dklas=klas; bewaar(); go('account') }
@@ -81,3 +81,30 @@ SCHERMEN.welkom = function(...a){ const h=_welkomSchermAc(...a); if(h.includes("
   const knop='<p class="mid" style="margin-top:20px"><button class="knop zacht klein" onclick="go(\'docent\')">🔑 Docent</button></p>';
   const i=h.indexOf('<p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad');
   return i>=0 ? h.slice(0,i)+knop+h.slice(i) : h.replace(/<\/div>(\s*)$/, knop+'</div>$1') };
+
+// ===== Master-ontwikkelaarsinlog (master.js) =====
+// De maker typt zijn persoonlijke master-code in het veld Docentcode. Daarna staat op dit apparaat alles open
+// (in al zijn apps op hetzelfde adres) en opent het dashboard vanzelf als de server de code kent (scripteigenschap MASTER_CODE).
+let acMasterGeprobeerd=false;
+const _laadDocentAc = laadDocent;
+laadDocent = async function(code){
+  const c = code || ($('#dCode') ? $('#dCode').value.trim() : '');
+  if(!code && c && await gsMasterIn(c)){
+    if(!serverModus()){ go('docent'); melding('Master-inlog staat aan: alles is open.',4000); return }
+    try{ const j=await api('overzicht',{docentcode:gsMasterCode()}); try{sessionStorage.setItem(DOC_KEY,gsMasterCode())}catch(e){} toonDocent(j) }
+    catch(e){ go('docent'); melding('Master-inlog staat aan: alles is open. Dashboard: '+e.message+' (zet MASTER_CODE in de scripteigenschappen van de server).',6000) }
+    return;
+  }
+  return _laadDocentAc(code);
+};
+function acMasterUit(){ if(!confirm('Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.')) return; gsMasterUit(); try{ sessionStorage.removeItem(DOC_KEY) }catch(e){} D=null; go(S&&S.naam?'home':'welkom') }
+const _docentSchermMa = SCHERMEN.docent;
+SCHERMEN.docent = function(...a){
+  // eenmalig per bezoek: met de opgeslagen master-code het dashboard vanzelf openen
+  if(gsMaster()&&serverModus()&&!D&&!acMasterGeprobeerd){ acMasterGeprobeerd=true; try{ if(!sessionStorage.getItem(DOC_KEY)) sessionStorage.setItem(DOC_KEY,gsMasterCode()) }catch(e){} }
+  const h=_docentSchermMa(...a); if(!gsMaster()) return h;
+  const knop = S&&S.naam ? `<button class="knop zacht klein" onclick="go('home')">Naar de app</button>` : (SITE.klasWissel ? klasKnoppen('','startDemo') : `<button class="knop zacht klein" onclick="startDemo()">Bekijk de leerlingomgeving</button>`);
+  return h.replace(/<\/div>\s*$/, `<div class="kaart" style="margin-top:16px;border:2px solid var(--acc)"><h3 class="zijkop" style="margin-bottom:6px">🛠 Master-inlog actief</h3>
+   <p class="zacht" style="margin:0 0 10px;font-size:15px">Op dit apparaat staan alle levels, toetsen en casussen open, ook in je andere apps.</p>
+   <div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${knop}<button class="knop zacht klein" onclick="acMasterUit()">Master-inlog uitzetten</button></div></div></div>`);
+};

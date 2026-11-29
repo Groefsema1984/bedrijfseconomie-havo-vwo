@@ -46,11 +46,17 @@ function doGet() { return uit_({ ok: true, app: 'bedrijfseconomie-havo-vwo' }); 
 let WACHT_ = 0;
 function docentCode_() { return PropertiesService.getScriptProperties().getProperty('DOCENT_CODE') || CFG.DOCENT_CODE; }
 function eisDocent_(d) {
+  if (isMaster_(d.docentcode)) return;
   const code = docentCode_();
   if (!code || code === 'VERANDER-MIJ') {
     throw new Error('Stel eerst een eigen docentcode in (Scripteigenschap DOCENT_CODE, zie de handleiding)');
   }
   if (String(d.docentcode) !== String(code)) { WACHT_ = 1500; throw new Error('Onjuiste docentcode'); }
+}
+/** Master-ontwikkelaarscode van de maker (scripteigenschap MASTER_CODE, in al zijn apps dezelfde). Niet ingesteld = uit. */
+function isMaster_(c) {
+  const m = String(PropertiesService.getScriptProperties().getProperty('MASTER_CODE') || '').trim().toLowerCase();
+  return m.length >= 12 && String(c || '').trim().toLowerCase() === m;
 }
 function doPost(e) {
   const lock = LockService.getScriptLock(); WACHT_ = 0;

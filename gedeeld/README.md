@@ -9,6 +9,7 @@ Wat hier staat, bouw je één keer en werkt daarna op alle sites.
 | Bestand | Wat het doet |
 |---|---|
 | `account.js` | Uitloggen, docentweergave (leerlingomgeving bekijken zonder account), docentaccount met alles open |
+| `master.js` | Master-ontwikkelaarsinlog van de maker: één code (alleen als hash in de app) opent alles in al zijn apps. Gaat altijd mee in de bouw |
 | `top5.js` | Top 5 examenonderwerpen (de eindtermen die de meeste examenpunten opleveren) |
 | `casustrainer.js` | Casussen per hoofdstuk: grote opgaven met context, en daarna een echte examenopgave |
 | `signalen.js` | Tab "Signalen" in het docentendashboard: wie valt stil, wie loopt vast, wat bespreek je in de les |

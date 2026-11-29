@@ -22,7 +22,7 @@ function nav(){
   m.innerHTML=items.map(([s,t])=>`<button class="${actief===s?'aan':''}" onclick="go('${s}')">${t}</button>`).join('');
   p.innerHTML=`<button class="profiel" onclick="go('account')"><span class="avatar">${esc(initialen(S.naam))}</span><span>${esc(S.naam)}</span></button>`+(exOpen?`<button class="ikoonknop" onclick="startSprint()">⚡<span class="t">Sprint</span></button>`:'');
 }
-function kop(titel,terug){ return `<div class="foto paginakop" style="${foto(scherm,1400)}"><div class="bovenin">${terug?`<button class="terug" onclick="${terug}">‹ Terug</button>`:''}<span class="chip">🪙 ${munten()}</span><span class="chip">⭐ ${S.xp}</span><span class="chip">⏱️ ${minuten(S.tijd)} min</span></div><span class="eyebrow" style="color:var(--acc)">${esc(vakLabel())}</span><h1>${titel}</h1></div>` }
+function kop(titel,terug){ return `<div class="foto paginakop" style="${foto(scherm,1400)}"><div class="bovenin">${terug?`<button class="terug" onclick="${terug}">‹ Terug</button>`:''}${S?`<span class="chip">🪙 ${munten()}</span><span class="chip">⭐ ${S.xp}</span><span class="chip">⏱️ ${minuten(S.tijd)} min</span>`:''}</div><span class="eyebrow" style="color:var(--acc)">${esc(vakLabel())}</span><h1>${titel}</h1></div>` }
 
 // --- voortgang per wereld ---
 function wereldStand(w){
