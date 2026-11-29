@@ -19,6 +19,8 @@ def bouw(src, eigen, modules, voor='', dest=None):
     if onbekend: sys.exit('Onbekende gedeelde module(s): %s' % ', '.join(onbekend))
     delen = [voor] if voor else []
     delen += [r(os.path.join(src, f)) for f in eigen if os.path.exists(os.path.join(src, f))]
+    # master.js (master-ontwikkelaarsinlog, in al S. Groefsema's apps gelijk) gaat altijd mee, vóór de andere modules
+    delen += [r(os.path.join(GEDEELD, 'master.js'))]
     delen += [r(os.path.join(GEDEELD, m)) for m in MODULES if m in modules]
     css = r(os.path.join(src, 'app.css')) + '\n' + r(os.path.join(GEDEELD, 'gedeeld.css'))
     out = r(os.path.join(src, 'shell.html')).replace('/*CSS*/', css).replace('/*JS*/', '\n'.join(delen))

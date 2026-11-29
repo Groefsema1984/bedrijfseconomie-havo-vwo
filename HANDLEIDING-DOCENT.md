@@ -122,3 +122,10 @@ In het docentendashboard staat het tabblad **📄 Samenvatting**. Leerlingen zie
   afdrukvenster *Opslaan als pdf*) of *Download (html)*.
 
 Alle inhoud komt uit de lesstof van de site zelf. Pas je de lesstof aan, dan verandert de samenvatting vanzelf mee.
+
+## Master-ontwikkelaarsinlog (alleen voor de maker)
+
+Eén persoonlijke code opent al je apps tegelijk. Typ hem bij **🔑 Docent** in het veld *Docentcode*. Daarna staan op dit apparaat alle levels, toetsen en casussen open, ook in je andere apps op groefsema1984.github.io en in de Dock-app. Kent de server de code, dan opent ook het docentendashboard vanzelf. *Master-inlog uitzetten* (onderaan het docentscherm) vergrendelt alles weer.
+
+- In de app staat alleen een hash van de code (`gedeeld/master.js`, in al je apps gelijk), nooit de code zelf. Hoofdletters en spaties maken niet uit.
+- Voor het docentendashboard: Apps Script › Projectinstellingen › Scripteigenschappen › `MASTER_CODE` = je code. Plak daarna de nieuwe `server/Code.gs` en implementeer een nieuwe versie.

@@ -65964,7 +65964,7 @@ function nav(){
   m.innerHTML=items.map(([s,t])=>`<button class="${actief===s?'aan':''}" onclick="go('${s}')">${t}</button>`).join('');
   p.innerHTML=`<button class="profiel" onclick="go('account')"><span class="avatar">${esc(initialen(S.naam))}</span><span>${esc(S.naam)}</span></button>`+(exOpen?`<button class="ikoonknop" onclick="startSprint()">⚡<span class="t">Sprint</span></button>`:'');
 }
-function kop(titel,terug){ return `<div class="foto paginakop" style="${foto(scherm,1400)}"><div class="bovenin">${terug?`<button class="terug" onclick="${terug}">‹ Terug</button>`:''}<span class="chip">🪙 ${munten()}</span><span class="chip">⭐ ${S.xp}</span><span class="chip">⏱️ ${minuten(S.tijd)} min</span></div><span class="eyebrow" style="color:var(--acc)">${esc(vakLabel())}</span><h1>${titel}</h1></div>` }
+function kop(titel,terug){ return `<div class="foto paginakop" style="${foto(scherm,1400)}"><div class="bovenin">${terug?`<button class="terug" onclick="${terug}">‹ Terug</button>`:''}${S?`<span class="chip">🪙 ${munten()}</span><span class="chip">⭐ ${S.xp}</span><span class="chip">⏱️ ${minuten(S.tijd)} min</span>`:''}</div><span class="eyebrow" style="color:var(--acc)">${esc(vakLabel())}</span><h1>${titel}</h1></div>` }
 
 // --- voortgang per wereld ---
 function wereldStand(w){
@@ -68115,6 +68115,37 @@ async function dOpWis(id){
   try{ const j=await api('opdracht',{docentcode:dCodeNu(),wis:id}); D.opdrachten=j.opdrachten; tekenDocent() }catch(e){ melding(e.message,4000) }
 }
 
+// ===== Master-ontwikkelaarsinlog van S. Groefsema (in al zijn apps precies hetzelfde bestand) =====
+// Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
+// - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
+// - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld (localStorage 'gs-master').
+//   Alle apps op groefsema1984.github.io delen die opslag: één keer inloggen opent ze allemaal.
+// - Leerlinggegevens blijven op de server beveiligd: daar staat dezelfde code als scripteigenschap MASTER_CODE.
+// - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app.
+const GS_MASTER = { zout:'cd0ea45b5a7fc373660cf7e7f7a0a674', rondes:310000, hash:'7edf4482ebf8427da9021ae98b87919051721583c9256b03bd2612738a856c68' };
+const GS_MASTER_KEY = 'gs-master';
+const gsMasterNorm = c => String(c||'').trim().toLowerCase();
+async function gsMasterCheck(code){
+  try{
+    const c=gsMasterNorm(code); if(!c||!(window.crypto&&crypto.subtle)) return false;
+    const zout=new Uint8Array(GS_MASTER.zout.match(/../g).map(h=>parseInt(h,16)));
+    const sleutel=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:zout,iterations:GS_MASTER.rondes},sleutel,256);
+    return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')===GS_MASTER.hash;
+  }catch(e){ return false }
+}
+// code op dit apparaat (alleen gezet na een geslaagde controle)
+const gsMasterCode = () => { try{ return localStorage.getItem(GS_MASTER_KEY)||'' }catch(e){ return '' } };
+const gsMaster = () => !!gsMasterCode();
+// controleert de code; klopt hij, dan wordt dit apparaat ontgrendeld en geeft hij true
+async function gsMasterIn(code){
+  if(!await gsMasterCheck(code)) return false;
+  try{ localStorage.setItem(GS_MASTER_KEY,gsMasterNorm(code)) }catch(e){}
+  return true;
+}
+// vergrendelt dit apparaat weer (in alle apps tegelijk)
+function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+
 // ===== Uitloggen en docentweergave (gedeeld) =====
 // Uitloggen: de voortgang staat op de server; met speler-ID en herstelcode haal je hem terug.
 // Docentweergave: de docent bekijkt de leerlingomgeving zonder eigen account. Er gaat niets naar de server (geen speler-ID).
@@ -68150,7 +68181,7 @@ async function uitloggen(){
 }
 
 // Alles open in de docentweergave en voor een docentaccount
-const allesOpen = () => !!(S&&(S.demo||S.alles));
+const allesOpen = () => !!(S&&(S.demo||S.alles||gsMaster()));   // gsMaster: master-ontwikkelaarsinlog (master.js)
 const _levelOpenW=levelOpen; levelOpen=function(w,i){ return allesOpen()||_levelOpenW(w,i) };
 const _toetsOpenW=toetsOpen; toetsOpen=function(w){ return allesOpen()||_toetsOpenW(w) };
 function wisselDocKlas(klas){ if(!S||!S.alles) return; S.dklas=klas; bewaar(); go('account') }
@@ -68198,6 +68229,33 @@ SCHERMEN.welkom = function(...a){ const h=_welkomSchermAc(...a); if(h.includes("
   const knop='<p class="mid" style="margin-top:20px"><button class="knop zacht klein" onclick="go(\'docent\')">🔑 Docent</button></p>';
   const i=h.indexOf('<p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad');
   return i>=0 ? h.slice(0,i)+knop+h.slice(i) : h.replace(/<\/div>(\s*)$/, knop+'</div>$1') };
+
+// ===== Master-ontwikkelaarsinlog (master.js) =====
+// De maker typt zijn persoonlijke master-code in het veld Docentcode. Daarna staat op dit apparaat alles open
+// (in al zijn apps op hetzelfde adres) en opent het dashboard vanzelf als de server de code kent (scripteigenschap MASTER_CODE).
+let acMasterGeprobeerd=false;
+const _laadDocentAc = laadDocent;
+laadDocent = async function(code){
+  const c = code || ($('#dCode') ? $('#dCode').value.trim() : '');
+  if(!code && c && await gsMasterIn(c)){
+    if(!serverModus()){ go('docent'); melding('Master-inlog staat aan: alles is open.',4000); return }
+    try{ const j=await api('overzicht',{docentcode:gsMasterCode()}); try{sessionStorage.setItem(DOC_KEY,gsMasterCode())}catch(e){} toonDocent(j) }
+    catch(e){ go('docent'); melding('Master-inlog staat aan: alles is open. Dashboard: '+e.message+' (zet MASTER_CODE in de scripteigenschappen van de server).',6000) }
+    return;
+  }
+  return _laadDocentAc(code);
+};
+function acMasterUit(){ if(!confirm('Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.')) return; gsMasterUit(); try{ sessionStorage.removeItem(DOC_KEY) }catch(e){} D=null; go(S&&S.naam?'home':'welkom') }
+const _docentSchermMa = SCHERMEN.docent;
+SCHERMEN.docent = function(...a){
+  // eenmalig per bezoek: met de opgeslagen master-code het dashboard vanzelf openen
+  if(gsMaster()&&serverModus()&&!D&&!acMasterGeprobeerd){ acMasterGeprobeerd=true; try{ if(!sessionStorage.getItem(DOC_KEY)) sessionStorage.setItem(DOC_KEY,gsMasterCode()) }catch(e){} }
+  const h=_docentSchermMa(...a); if(!gsMaster()) return h;
+  const knop = S&&S.naam ? `<button class="knop zacht klein" onclick="go('home')">Naar de app</button>` : (SITE.klasWissel ? klasKnoppen('','startDemo') : `<button class="knop zacht klein" onclick="startDemo()">Bekijk de leerlingomgeving</button>`);
+  return h.replace(/<\/div>\s*$/, `<div class="kaart" style="margin-top:16px;border:2px solid var(--acc)"><h3 class="zijkop" style="margin-bottom:6px">🛠 Master-inlog actief</h3>
+   <p class="zacht" style="margin:0 0 10px;font-size:15px">Op dit apparaat staan alle levels, toetsen en casussen open, ook in je andere apps.</p>
+   <div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${knop}<button class="knop zacht klein" onclick="acMasterUit()">Master-inlog uitzetten</button></div></div></div>`);
+};
 
 // ===== Signalen per klas (docentendashboard, gedeeld) =====
 // Tab "Signalen": per klas in één oogopslag wie aandacht nodig heeft en wat je in de les bespreekt.
@@ -68706,7 +68764,7 @@ if(typeof dKwaliteit==='function'){ const _dKwMc=dKwaliteit; dKwaliteit=function
 // ===== Automatisch bijwerken =====
 // GitHub Pages laat browsers de pagina tot 10 minuten bewaren. De app vraagt daarom bij het openen en bij terugkomen
 // in de app het bouwnummer op (version.json, nooit uit de cache). Is er een nieuwere versie, dan laadt de app die meteen.
-const BOUW = '4846f9257d';
+const BOUW = 'b7c105c4f8';
 async function checkUpdate(){
   if(location.protocol==='file:'||!BOUW||BOUW.startsWith('/*')) return;
   if(typeof scherm!=='undefined'&&(scherm==='quiz'||scherm==='exvol')) return;   // niet midden in een oefening
