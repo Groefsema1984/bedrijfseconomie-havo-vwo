@@ -342,6 +342,10 @@ details.casusIntro{font-size:14px;color:var(--zacht);margin:0 0 8px}
 details.casusIntro summary{cursor:pointer;font-weight:600}
 .hint{display:block;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:10px;padding:8px 12px;font-size:15px}
 
+/* ===== Gedeelde stijlen (map gedeeld/, in alle oefensites gelijk) ===== */
+.t5balk{display:block;height:6px;border-radius:3px;background:var(--bg);margin:5px 0 3px;overflow:hidden}
+.t5balk i{display:block;height:100%;background:var(--acc);border-radius:3px}
+
 </style>
 </head>
 <body>
@@ -351,6 +355,24 @@ details.casusIntro summary{cursor:pointer;font-weight:600}
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
 <script>
+// ===== Instellingen van deze site =====
+// Alles wat in de gedeelde modules (map gedeeld/) per site verschilt, staat hier. De rest van gedeeld/ is in alle vier de oefensites gelijk.
+//  id          korte naam, ook gebruikt voor opslagsleutels (alle sites delen dezelfde github.io-origin, dus elke site een eigen sleutel)
+//  vak         naam van het vak zoals leerlingen en docent die zien
+//  examens     hoe de examens van deze site in teksten heten
+//  klasWissel  in de docentweergave van klas kunnen wisselen (zinvol als de inhoud per klas verschilt, zoals havo/vwo)
+const SITE = { id:'beco', vak:'Bedrijfseconomie havo/vwo', examens:'de centrale examens bedrijfseconomie', klasWissel:true };
+
+// Samenvattingstool (gedeeld/samenvatting.js)
+const SM_CFG = {
+  vak: 'Bedrijfseconomie',
+  groep: 'wereld',          // 'hfd' = hoofdstukken uit l.hfd (Economie Integraal + thema's), 'wereld' = één hoofdstuk per wereld
+  exPerHfd: false,       // true = examenvragen per hoofdstuk zoeken in EXAMEN via de eindtermen (mavo)
+  sleutel: 'beco-sm',    // eigen opslagsleutel per site (alle sites delen dezelfde github.io-origin)
+  opt: {opg:1},          // de oefenopgaven op examenniveau (Examentraining) standaard mee
+  bron: 'de hoofdstukken en oefenopgaven op deze oefensite, de syllabus (eindtermen) en de centrale examens bedrijfseconomie'
+};
+
 // ===== Basisgegevens: domeinen (examenprogramma bedrijfseconomie havo/vwo), onderwerpen en werelden =====
 // De werelden volgen de hoofdstukken van de methode "Bedrijfseconomie in balans" (havo H1-29, vwo H1-36).
 // Stof uit Cumulus (klas 5 en 6) en de oefenbibliotheek staat in het hoofdstuk van In balans waar het hoort.
@@ -65501,6 +65523,8 @@ function printExamen(){
 // Haalt alle leerlingen op via de server (actie 'overzicht') en toont ze in tabbladen.
 // Werkt ook met een oudere server: velden die ontbreken worden overgeslagen.
 let dTab='overzicht', dSel=null, dWereld='alle';
+// extra tabbladen uit de gedeelde modules: {id, t: knoptekst, f: functie(spelers) -> html, na: id van de tab waarachter hij komt}
+const DOC_TABS=[];
 const DOC_KEY='ecohv-docent';
 
 SCHERMEN.docent = function(){
@@ -65559,6 +65583,7 @@ function tekenDocent(){
   const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
   const tabs=[['overzicht','Overzicht'],['klas','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
   if(typeof dSamenvatting==='function') tabs.push(['samenvat','📄 Samenvatting']);
+  DOC_TABS.forEach(t=>{ const i=t.na?tabs.findIndex(x=>x[0]===t.na):-1; if(i>=0) tabs.splice(i+1,0,[t.id,t.t]); else tabs.push([t.id,t.t]) });
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
     <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
     ${tabs.map(([k,t])=>`<button class="knop ${dTab===k&&!dSel?'':'zacht'}" style="min-height:44px;padding:8px 14px" onclick="dTab='${k}';dSel=null;tekenDocent()">${t}</button>`).join('')}
@@ -65570,7 +65595,7 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab](sp);
+  else inhoud = ({overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab]||(DOC_TABS.find(t=>t.id===dTab)||{}).f||dOverzicht)(sp);
   o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 
@@ -66731,20 +66756,179 @@ FORMULES.push(
   vb:'Gekocht 98%, verkocht 101%, coupon 4%.\n(40 + 30) / 980 × 100% = 7,1%',in:[['c','Coupon %'],['k0','Aankoopkoers %'],['k1','Verkoopkoers %']],r:x=>`(${nl1(x.c)} + ${nl1(x.k1-x.k0)}) / ${nl1(x.k0)} × 100% = <b>${nl1((x.c+x.k1-x.k0)/x.k0*100)}%</b>`,g:['couponrendement']}
 );
 
+// ===== Verbeterde versies van vragen =====
+// Sleutel = id van de oude vraag. De nieuwe versie vervangt de oude overal en krijgt een eigen id (oud id + '~2'),
+// zodat de cijfers van de nieuwe versie opnieuw beginnen. Velden zoals in de gewone vragen (t, q, o, a, u, p ...).
+// Voorbeeld:
+// 'D.h3.1.m02': { id:'D.h3.1.m02~2', t:'mc', q:'…', o:['goed','fout','fout','fout'], a:0, u:'uitleg' },
+const VERBETERD = {
+  // 29-11-2026 doorgevoerd na de analyse (Claude Doc "Vraagkwaliteit: analyse en voorstellen")
+  'hv3.3_2.k01': { id:'hv3.3_2.k01~2', t:'koppel', q:'Koppel elk begrip aan de juiste omschrijving.',
+    p:[['Overlijdensrisicoverzekering','Keert alleen uit als de verzekerde overlijdt tijdens de looptijd.'],['Koopsom','Eenmalige inleg in één keer bij een verzekering.'],['Lijfrenteverzekering','Verzekering die vanaf een bepaald moment periodieke uitkeringen geeft.']],
+    u:'Een overlijdensrisicoverzekering keert niets uit als je de einddatum haalt. Een lijfrente geeft juist uitkeringen zolang je leeft (of een vaste periode).' },
+  'hv3.3_4.k01': { id:'hv3.3_4.k01~2', t:'koppel', q:'Koppel elk begrip aan de juiste omschrijving.',
+    p:[['Rood staan','Tijdelijk een negatief saldo op je betaalrekening.'],['Doorlopend krediet','Krediet waarbij je tot een limiet geld kunt opnemen en weer terugstorten.'],['Persoonlijke lening','Lening met een vast bedrag, vaste looptijd, vaste rente en vaste maandtermijn.']],
+    u:'Doorlopend krediet en persoonlijke lening zijn allebei vormen van consumptief krediet.' },
+};
+
+// ===== Uitloggen en docentweergave (gedeeld) =====
+// Uitloggen: de voortgang staat op de server; met speler-ID en herstelcode haal je hem terug.
+// Docentweergave: de docent bekijkt de leerlingomgeving zonder eigen account. Er gaat niets naar de server (geen speler-ID).
+// Een account dat al op het apparaat stond wordt zolang apart bewaard (KEY_EIGEN) en komt terug bij "Stop".
+// Docentaccount (S.alles, zet je in de Data-tab van de server): alles staat open. Op sites met kijkKlas() kiest de docent welke klas hij bekijkt (S.dklas).
+const KEY_EIGEN = KEY + '-eigen';
+const lsLees = k => { try{ return localStorage.getItem(k) }catch(e){ return null } };
+const lsWeg = k => { try{ localStorage.removeItem(k) }catch(e){} };
+const acKlasLabel = k => typeof klasLabel==='function' ? klasLabel(k) : String(k||'');
+const acKijkKlas = () => typeof kijkKlas==='function' ? kijkKlas() : (S&&S.klas);
+
+function startDemo(klas){
+  if(S&&S.naam&&!S.demo){ try{ localStorage.setItem(KEY_EIGEN, JSON.stringify(S)) }catch(e){ melding('Kan het account op dit apparaat niet apart zetten.'); return } }
+  S=nieuweStaat(); S.naam='Docent'; S.klas=klas||KLASSEN[0]; S.demo=1;
+  if(typeof STAMKLASSEN!=='undefined') S.stam='';
+  bewaar(false); if(typeof zetThema==='function') zetThema();
+  melding(SITE.klasWissel?`Docentweergave ${acKlasLabel(S.klas)}. Wisselen of stoppen doe je onder Account.`:'Docentweergave. Stoppen doe je onder Account.',4000); go('home');
+}
+function wisselDemo(klas){ if(!S||!S.demo) return; S.klas=klas; bewaar(false); go('account') }
+function stopDemo(){
+  const eigen=lsLees(KEY_EIGEN); lsWeg(KEY_EIGEN);
+  if(eigen){ try{ S=Object.assign(nieuweStaat(),JSON.parse(eigen)); bewaar(false); if(typeof zetThema==='function') zetThema(); go('home'); if(serverModus()) sync(); return }catch(e){} }
+  S=null; lsWeg(KEY); lsWeg(KEY+'-reserve'); go('welkom');
+}
+
+let uitlogStap=false;
+// oud lokaal account, of een account dat de server niet kent: de voortgang kan niet naar de server, dus niet op de sync wachten
+const geenServerAccount = () => !S||!S.id||!S.code||/^LOKAAL-/i.test(S.id)||/Onbekend speler-ID/i.test(typeof syncFout==='string'?syncFout:'');
+async function uitloggen(){
+  if(!uitlogStap){ uitlogStap=true; go('account'); return }
+  if(serverModus()&&S&&!geenServerAccount()){ await sync(); if(syncStatus!=='ok'&&!geenServerAccount()){ melding('Je voortgang is nog niet opgeslagen op de server. Zorg voor internet en probeer het opnieuw.',5000); return } }
+  uitlogStap=false; S=null; lsWeg(KEY); lsWeg(KEY+'-reserve'); lsWeg(KEY_EIGEN); go('welkom'); melding('Je bent uitgelogd.');
+}
+
+// Alles open in de docentweergave en voor een docentaccount
+const allesOpen = () => !!(S&&(S.demo||S.alles));
+const _levelOpenW=levelOpen; levelOpen=function(w,i){ return allesOpen()||_levelOpenW(w,i) };
+const _toetsOpenW=toetsOpen; toetsOpen=function(w){ return allesOpen()||_toetsOpenW(w) };
+function wisselDocKlas(klas){ if(!S||!S.alles) return; S.dklas=klas; bewaar(); go('account') }
+
+function klasKnoppen(huidig, actie){
+  return KLASSEN.map(k=>`<button class="knop ${k===huidig?'':'zacht'} klein" onclick="${actie}('${k}')">${esc(acKlasLabel(k))}</button>`).join(' ');
+}
+
+const _accountScherm = SCHERMEN.account;
+SCHERMEN.account = function(...a){
+  if(S&&S.demo) return `<div class="wrap" style="max-width:640px">${kop('Docentweergave','go(\'home\')')}
+   <div class="kaart"><p style="margin-top:0">Je bekijkt de leerlingomgeving${SITE.klasWissel?` van <b>${esc(acKlasLabel(S.klas))}</b>`:''}. Alles staat open. Wat je hier oefent wordt niet opgeslagen op de server.</p>
+    ${SITE.klasWissel?`<p class="zacht" style="margin-bottom:6px">Wissel van klas</p><div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${klasKnoppen(S.klas,'wisselDemo')}</div>`:''}
+    <div class="voet" style="justify-content:flex-start;margin-top:16px"><button class="knop" onclick="stopDemo()">Stop docentweergave</button></div></div></div>`;
+  let h=_accountScherm(...a); if(!S) return h;
+  if(S.alles&&typeof kijkKlas==='function') h=h.replace(/(<div class="sectie">|<p class="zacht" style="font-size:13px">Versie)/, `<div class="kaart" style="border:2px solid var(--acc)"><p style="margin-top:0"><b>👩‍🏫 Docentaccount.</b> Alle levels, toetsen en casussen staan open. Je bekijkt nu <b>${esc(acKlasLabel(kijkKlas()))}</b>.</p>
+    <p class="zacht" style="margin-bottom:6px">Wissel van klas</p><div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${klasKnoppen(kijkKlas(),'wisselDocKlas')}</div></div>$1`);
+  const blok = uitlogStap
+    ? `<div class="kaart" style="border:2px solid var(--fout)"><h3 style="margin-top:0">Weet je het zeker?</h3>
+       ${geenServerAccount()?'<p>Dit account staat niet op de server. Na het uitloggen is de voortgang op dit apparaat weg en kun je die niet terughalen.</p>':'<p>Schrijf eerst je gegevens op. Zonder speler-ID en herstelcode kun je je voortgang niet terughalen.</p>'}
+       <p style="font-size:18px">Speler-ID <b>${esc(S.id||'–')}</b> · Herstelcode <b>${esc(S.code||'–')}</b></p>
+       <div class="voet" style="justify-content:flex-start;gap:8px"><button class="knop" style="background:var(--fout)" onclick="uitloggen()">Ja, uitloggen</button><button class="knop zacht" onclick="uitlogStap=false;go('account')">Annuleer</button></div></div>`
+    : `<div class="kaart"><p class="zacht" style="margin-top:0">Wil iemand anders dit apparaat gebruiken? Log dan uit. Je voortgang blijft op de server bewaard.</p><button class="knop zacht" onclick="uitloggen()">Uitloggen</button></div>`;
+  return h.replace(/(<p class="zacht" style="font-size:13px">Versie)/, `<div class="sectie">Uitloggen</div>${blok}$1`);
+};
+
+// docentendashboard: knop om de leerlingomgeving te bekijken (alleen na de docentcode)
+const _docentSchermAc = SCHERMEN.docent;
+SCHERMEN.docent = function(...a){
+  let h=_docentSchermAc(...a); if(!D) return h;
+  const knoppen = SITE.klasWissel ? klasKnoppen('','startDemo') : `<button class="knop zacht klein" onclick="startDemo()">Bekijk de leerlingomgeving</button>`;
+  return h.replace(/<\/div>\s*$/, `<div class="kaart" style="margin-top:16px"><h3 class="zijkop" style="margin-bottom:6px">Leerlingomgeving bekijken</h3>
+   <p class="zacht" style="margin:0 0 10px;font-size:15px">Laat zien wat een leerling ziet, met alles open. Een account op dit apparaat blijft bewaard en komt terug als je stopt.</p>
+   <div class="voet" style="justify-content:flex-start;gap:8px;flex-wrap:wrap;margin:0">${knoppen}</div></div></div>`);
+};
+
+// in de docentweergave en voor een docentaccount: duidelijke knop bovenin
+const _navAc = nav;
+nav = function(...a){ _navAc(...a); const p=$('#profiel'); if(p&&S&&(S.demo||S.alles)&&p.innerHTML&&!p.querySelector('.demoWissel'))
+  p.insertAdjacentHTML('afterbegin',`<button class="knop zacht klein demoWissel" style="margin-right:8px" onclick="go('account')" title="${S.demo?'Docentweergave: wisselen of stoppen':'Docentaccount'}">👩‍🏫 ${SITE.klasWissel?esc(acKlasLabel(acKijkKlas()))+' · wissel':(S.demo?'Docentweergave':'Docent')}</button>`) };
+
+// welkomscherm: ingang voor de docent (zonder account)
+const _welkomSchermAc = SCHERMEN.welkom;
+SCHERMEN.welkom = function(...a){ const h=_welkomSchermAc(...a); if(h.includes("go('docent')")) return h;
+  const knop='<p class="mid" style="margin-top:20px"><button class="knop zacht klein" onclick="go(\'docent\')">🔑 Docent</button></p>';
+  const i=h.indexOf('<p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad');
+  return i>=0 ? h.slice(0,i)+knop+h.slice(i) : h.replace(/<\/div>(\s*)$/, knop+'</div>$1') };
+
+// ===== Signalen per klas (docentendashboard, gedeeld) =====
+// Tab "Signalen": per klas in één oogopslag wie aandacht nodig heeft en wat je in de les bespreekt.
+// Alles komt uit de gegevens die het dashboard al ophaalt (actie 'overzicht'); er is geen nieuwe servercode nodig.
+//  🔴 stil         al een week of langer niet geoefend (of nog nooit)
+//  🟠 minder       oefende eerder flink, maar de laatste 7 dagen veel minder (minder dan een derde van zijn gewone week)
+//  🟠 proeftoets   laatste cijfer van een proeftoets onder de 5,5
+//  🟠 vast         drie of meer onderwerpen met een score onder de 40, of een herhaalronde die blijft groeien
+//  🟢 goed bezig   meeste oefentijd van de klas deze week
+const SG = { stilDagen: 7, minderDeel: 1/3, minderMin: 30*60, zwakScore: 40, zwakN: 3, herhaalN: 25 };
+let sgOpen = {};   // welke klassen zijn uitgeklapt
+
+const sgNaamPt = key => { const s=String(key); if(s.includes('|')) return s.split('|')[1]||s;
+  const w=(typeof WERELDEN!=='undefined'?WERELDEN:[]).find(x=>x.id===s); return w?(w.naam||w.t||s):s };
+const sgMin = sec => Math.round((sec||0)/60);
+// oefentijd in de laatste n dagen, vanaf 'van' dagen geleden
+function sgTijd(s, van, n){ let t=0; for(let i=van;i<van+n;i++){ const d=new Date(Date.now()-i*864e5);
+  const id=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); t+=(s.dag||{})[id]||0 } return t }
+
+function sgVoor(s){
+  const uit=[]; const d=dagenSinds(s.laatst);
+  if(d==null||d>=SG.stilDagen) uit.push({k:'rood', ic:'🔴', t:d==null?'nog nooit geoefend':`${d} dagen niet geoefend`, w:1000+(d==null?999:d)});
+  else {
+    const nu=sgTijd(s,0,7), eerder=sgTijd(s,7,21)/3;
+    if(eerder>=SG.minderMin&&nu<eerder*SG.minderDeel) uit.push({k:'oranje', ic:'🟠', t:`oefent minder: ${sgMin(nu)} min deze week, normaal ${sgMin(eerder)} min`, w:300});
+  }
+  const pt=Object.entries(s.pt||{}).map(([key,r])=>({key,c:r.l!=null?r.l:r.b})).filter(x=>x.c!=null&&x.c<5.5);
+  if(pt.length) uit.push({k:'oranje', ic:'🟠', t:'proeftoets onvoldoende: '+pt.slice(0,3).map(x=>`${sgNaamPt(x.key)} (${String(x.c).replace('.',',')})`).join(', ')+(pt.length>3?' en meer':''), w:200+pt.length});
+  const zwak=Object.entries(s.et||{}).map(([c,et])=>({c,v:etPct(et)})).filter(x=>x.v!=null&&x.v<SG.zwakScore).sort((a,b)=>a.v-b.v);
+  if(zwak.length>=SG.zwakN) uit.push({k:'oranje', ic:'🟠', t:`loopt vast op ${zwak.length} onderwerpen, zoals `+zwak.slice(0,2).map(x=>esc((EINDTERMEN[x.c]||{}).t||x.c)).join(' en '), w:150+zwak.length, html:1});
+  const hh=typeof s.herhaal==='number'?s.herhaal:(s.herhaal||[]).length;
+  if(hh>=SG.herhaalN) uit.push({k:'oranje', ic:'🟠', t:`${hh} vragen in de herhaalronde`, w:100});
+  return uit;
+}
+
+function sgBespreek(l){
+  const minN=Math.max(2,Math.ceil(l.length*0.25));
+  return Object.keys(EINDTERMEN).map(c=>{ const sc=l.map(s=>etPct((s.et||{})[c])).filter(v=>v!=null);
+      return {c,n:sc.length,v:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null,laag:sc.filter(v=>v<50).length} })
+    .filter(x=>x.n>=minN).sort((a,b)=>a.v-b.v).slice(0,3);
+}
+
+function dSignalen(sp){
+  const klassen=[...new Set(sp.map(s=>s.klas))].sort();
+  const lnk=s=>`<a href="#" onclick="dSel='${esc(s.id)}';tekenDocent();return false" style="color:var(--acc);font-weight:700">${esc(s.naam)}</a>`;
+  const kleur={rood:'var(--fout)',oranje:'var(--goud)'};
+  const uitleg=`<div class="kaart" style="margin-bottom:14px"><p style="margin:0">Per klas wie aandacht nodig heeft. 🔴 = al ${SG.stilDagen} dagen of langer niet geoefend. 🟠 = oefent veel minder dan normaal, proeftoets onvoldoende, loopt vast op meerdere onderwerpen of heeft een grote herhaalronde. 🟢 = goed bezig deze week. Klik op een naam voor de details.</p></div>`;
+  return uitleg+klassen.map(k=>{
+    const l=sp.filter(s=>s.klas===k);
+    const rijen=l.map(s=>({s,sg:sgVoor(s)})).filter(x=>x.sg.length).sort((a,b)=>Math.max(...b.sg.map(x=>x.w))-Math.max(...a.sg.map(x=>x.w))||a.s.naam.localeCompare(b.s.naam,'nl'));
+    const rood=rijen.filter(x=>x.sg.some(y=>y.k==='rood')).length, oranje=rijen.length-rood;
+    const top=l.filter(s=>(s.tijdWeek||0)>=10*60).sort((a,b)=>(b.tijdWeek||0)-(a.tijdWeek||0)).slice(0,3);
+    const bespreek=sgBespreek(l);
+    const open=sgOpen[k]||rijen.length<=8, zicht=open?rijen:rijen.slice(0,8);
+    return `<div class="sectie">${esc(k)} · ${l.length} leerlingen · ${rood?`<span style="color:var(--fout)">🔴 ${rood}</span> · `:''}${oranje?`<span style="color:var(--goud)">🟠 ${oranje}</span> · `:''}${l.length-rijen.length} zonder signaal</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px">
+     <div class="kaart" style="min-width:0"><b>Aandacht nodig</b>
+      ${zicht.length?zicht.map(x=>`<div class="rij" style="display:block">${lnk(x.s)}${x.sg.map(y=>`<div style="font-size:14px;margin-top:2px;color:${kleur[y.k]}">${y.ic} <span style="color:var(--ink,inherit)">${y.html?y.t:esc(y.t)}</span></div>`).join('')}</div>`).join('')
+        :'<p class="zacht" style="margin:6px 0 0">Geen signalen in deze klas. 👍</p>'}
+      ${rijen.length>8?`<p style="margin:8px 0 0"><a href="#" onclick="sgOpen['${esc(k)}']=${open?0:1};tekenDocent();return false">${open?'Minder tonen':`Alle ${rijen.length} tonen`}</a></p>`:''}</div>
+     <div class="kaart"><b>Bespreek in de les</b> <span class="zacht" style="font-size:13px">(zwakste onderwerpen van de klas)</span>
+      ${bespreek.length?bespreek.map(x=>`<div class="rij" style="display:block"><span style="font-size:15px">${esc(EINDTERMEN[x.c].t)}</span><div class="zacht" style="font-size:13px">gemiddeld <b style="color:${kleurScore(x.v)}">${x.v}</b> · ${x.laag} van ${x.n} lln onder de 50</div></div>`).join('')
+        :'<p class="zacht" style="margin:6px 0 0">Nog te weinig gegevens.</p>'}
+      ${top.length?`<div style="margin-top:12px"><b>🟢 Goed bezig deze week</b></div>${top.map(s=>`<div class="rij">${lnk(s)}<span style="flex:1"></span><span class="zacht" style="font-size:13px">${sgMin(s.tijdWeek)} min</span></div>`).join('')}`:''}</div>
+    </div>`;
+  }).join('')||'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen.</p></div>';
+}
+if(typeof DOC_TABS!=='undefined') DOC_TABS.push({id:'signalen', t:'🚦 Signalen', f:dSignalen, na:'overzicht'});
+
 // ===== Samenvattingen (alleen voor de docent) =====
 // Tab 'Samenvatting' in het docentendashboard. Per hoofdstuk een kant-en-klare samenvatting uit de lesstof van deze site
 // (uitleg, begrippen met de laag kern/methode/verdieping, oefenvragen en examenvragen), en een samensteller: kies
 // hoofdstukken, paragrafen en uitlegblokken, pas de tekst eventueel aan en druk af of bewaar als pdf.
 // Leerlingen zien dit niet: het zit achter de docentcode.
-// Instellingen per site (de rest van dit bestand is in alle oefensites gelijk):
-const SM_CFG = {
-  vak: 'Bedrijfseconomie',
-  groep: 'wereld',          // 'hfd' = hoofdstukken uit l.hfd (Economie Integraal + thema's), 'wereld' = één hoofdstuk per wereld
-  exPerHfd: false,       // true = examenvragen per hoofdstuk zoeken in EXAMEN via de eindtermen (mavo)
-  sleutel: 'beco-sm',
-  opt: {opg:1},          // de oefenopgaven op examenniveau (Examentraining) standaard mee  // eigen opslagsleutel per site (alle sites delen dezelfde github.io-origin)
-  bron: 'de hoofdstukken en oefenopgaven op deze oefensite, de syllabus (eindtermen) en de centrale examens bedrijfseconomie'
-};
+// De instellingen per site (SM_CFG: vak, groepering, opslagsleutel, bron) staan in src/site.js van elke site.
 
 const SM_KEY = SM_CFG.sleutel;
 const SM_OPT = {doel:1, uitleg:1, begrip:1, oef:1, opg:0, ex:1, exN:2, antw:1, kern:0, et:1};
@@ -66937,43 +67121,6 @@ function smAfdrukken(){ if(!document.getElementById('smBlad')) return;
 function smDownload(){ if(!document.getElementById('smBlad')) return; const t=((document.querySelector('#smBlad h1')||{}).textContent||'samenvatting');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([smHtml()],{type:'text/html'}));
   a.download=t.replace(/[^\w\-]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,60)+'.html'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove() },500) }
-
-// ===== Uitloggen =====
-// De voortgang staat op de server; met speler-ID en herstelcode haal je hem terug.
-let uitlogStap=false;
-// account dat niet (meer) op de server staat: de voortgang kan toch niet naar de server, dus uitloggen mag altijd
-const geenServerAccount = ()=> !S||!S.id||/^LOKAAL-/.test(S.id)||/Onbekend speler-ID/i.test(typeof syncFout==='string'?syncFout:'');
-async function uitloggen(){
-  if(!uitlogStap){ uitlogStap=true; go('account'); return }
-  if(serverModus()&&S&&!geenServerAccount()){ await sync(); if(syncStatus!=='ok'&&!geenServerAccount()){ melding('Je voortgang is nog niet opgeslagen op de server. Zorg voor internet en probeer het opnieuw.',5000); return } }
-  uitlogStap=false; S=null; try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-reserve') }catch(e){} go('welkom'); melding('Je bent uitgelogd.');
-}
-const _accountScherm = SCHERMEN.account;
-SCHERMEN.account = function(a){
-  const h=_accountScherm(a); if(!S) return h;
-  const blok = uitlogStap
-    ? `<div class="kaart" style="border:2px solid var(--fout)"><h3 style="margin-top:0">Weet je het zeker?</h3>
-       ${geenServerAccount()?`<p>Dit account staat niet op de server. Na uitloggen is de voortgang op dit apparaat weg.</p>`:`<p>Schrijf eerst je gegevens op. Zonder speler-ID en herstelcode kun je je voortgang niet terughalen.</p>`}
-       <p style="font-size:18px">Speler-ID <b>${esc(S.id||'–')}</b> · Herstelcode <b>${esc(S.code||'–')}</b></p>
-       <div class="voet" style="justify-content:flex-start;gap:8px"><button class="knop" style="background:var(--fout)" onclick="uitloggen()">Ja, uitloggen</button><button class="knop zacht" onclick="uitlogStap=false;go('account')">Annuleer</button></div></div>`
-    : `<div class="kaart"><p class="zacht" style="margin-top:0">Wil iemand anders dit apparaat gebruiken? Log dan uit. Je voortgang blijft op de server bewaard.</p><button class="knop zacht" onclick="uitloggen()">Uitloggen</button></div>`;
-  return h.replace(/(<p class="zacht" style="font-size:13px">Versie)/, `<div class="sectie">Uitloggen</div>${blok}$1`);
-};
-
-// ===== Verbeterde versies van vragen =====
-// Sleutel = id van de oude vraag. De nieuwe versie vervangt de oude overal en krijgt een eigen id (oud id + '~2'),
-// zodat de cijfers van de nieuwe versie opnieuw beginnen. Velden zoals in de gewone vragen (t, q, o, a, u, p ...).
-// Voorbeeld:
-// 'D.h3.1.m02': { id:'D.h3.1.m02~2', t:'mc', q:'…', o:['goed','fout','fout','fout'], a:0, u:'uitleg' },
-const VERBETERD = {
-  // 29-11-2026 doorgevoerd na de analyse (Claude Doc "Vraagkwaliteit: analyse en voorstellen")
-  'hv3.3_2.k01': { id:'hv3.3_2.k01~2', t:'koppel', q:'Koppel elk begrip aan de juiste omschrijving.',
-    p:[['Overlijdensrisicoverzekering','Keert alleen uit als de verzekerde overlijdt tijdens de looptijd.'],['Koopsom','Eenmalige inleg in één keer bij een verzekering.'],['Lijfrenteverzekering','Verzekering die vanaf een bepaald moment periodieke uitkeringen geeft.']],
-    u:'Een overlijdensrisicoverzekering keert niets uit als je de einddatum haalt. Een lijfrente geeft juist uitkeringen zolang je leeft (of een vaste periode).' },
-  'hv3.3_4.k01': { id:'hv3.3_4.k01~2', t:'koppel', q:'Koppel elk begrip aan de juiste omschrijving.',
-    p:[['Rood staan','Tijdelijk een negatief saldo op je betaalrekening.'],['Doorlopend krediet','Krediet waarbij je tot een limiet geld kunt opnemen en weer terugstorten.'],['Persoonlijke lening','Lening met een vast bedrag, vaste looptijd, vaste rente en vaste maandtermijn.']],
-    u:'Doorlopend krediet en persoonlijke lening zijn allebei vormen van consumptief krediet.' },
-};
 
 // ===== Zelflerende vragenbank =====
 // De app houdt per vraag bij hoe hij loopt bij alle leerlingen samen (server-actie 'vraagstats') en stuurt daarop bij:
@@ -67191,6 +67338,23 @@ function dKwaliteit(sp) {
     <div class="kaart">${lijst.length ? lijst.slice(0, 60).map(kaart).join('') : '<p class="zacht" style="margin:0">Geen vragen in deze lijst.</p>'}${lijst.length > 60 ? `<p class="zacht">… en nog ${lijst.length - 60}.</p>` : ''}</div>
     ${varianten.length ? `<div class="sectie">Nieuw gemaakte vervangvragen</div><div class="kaart">${varianten.map(x => `<div class="rij"><b style="min-width:52px">${pct(x.c.p)} goed</b><span style="flex:1;font-size:14px">Variant van: ${esc(x.orig.q || '')}</span><span class="zacht" style="font-size:13px">${x.c.tot} pogingen · origineel ${pct((vkCijfers(x.orig.id, bron) || {}).p)}</span></div>`).join('')}</div>` : ''}`;
 }
+
+// ===== Automatisch bijwerken =====
+// GitHub Pages laat browsers de pagina tot 10 minuten bewaren. De app vraagt daarom bij het openen en bij terugkomen
+// in de app het bouwnummer op (version.json, nooit uit de cache). Is er een nieuwere versie, dan laadt de app die meteen.
+const BOUW = '5eaeaf7f63';
+async function checkUpdate(){
+  if(location.protocol==='file:'||!BOUW||BOUW.startsWith('/*')) return;
+  if(typeof scherm!=='undefined'&&(scherm==='quiz'||scherm==='exvol')) return;   // niet midden in een oefening
+  try{
+    const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const j=await r.json(); if(!j.bouw||j.bouw===BOUW) return;
+    const u=new URL(location.href); if(u.searchParams.get('v')===j.bouw) return;   // al geprobeerd: geen lus
+    u.searchParams.set('v',j.bouw); location.replace(u.toString());
+  }catch(e){}
+}
+checkUpdate();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpdate() });
 
 start();
 </script>
