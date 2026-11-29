@@ -21,6 +21,8 @@ const _juistS=juistTekst; juistTekst=function(v){ if(v.t!=='schema') return _jui
 const _tekenS=tekenVraag; tekenVraag=function(){ _tekenS(); const v=Q.vragen[Q.i];
   if(v.t==='schema'){ $('#fb').insertAdjacentHTML('beforebegin',schemaHtml(v)) } };
 const _afrondenS=afronden; afronden=function(v){
+  // schema: deelpunten per goed ingevulde cel (telt mee voor de score per onderwerp); helemaal goed blijft alles goed
+  if(v.t==='schema'&&Array.isArray(antw)){ const cs=_cellen(v); v._pt={p:cs.filter((c,i)=>celGoed(c,antw[i])).length,max:cs.length} }
   if(v.t==='schema'&&!Q.geenFb&&Q.modus!=='toets'){ const cs=_cellen(v);
     document.querySelectorAll('.schema [data-k]').forEach(el=>{ const c=cs[+el.dataset.k]; const ok=celGoed(c,antw[+el.dataset.k]); el.classList.add(ok?'goed':'fout'); el.disabled=true;
       if(!ok) el.insertAdjacentHTML('afterend',`<small class="juist">${esc(celTxt(c))}</small>`) }) }
@@ -34,9 +36,9 @@ Object.assign(GENS,{
   // 1. Balans invullen: posten indelen en het eigen vermogen berekenen (vierkantscontrole)
   balansInvullen(){
     const A=[['Gebouw','Vaste activa',[150,400]],['Inventaris','Vaste activa',[15,60]],['Machines','Vaste activa',[40,120]],['Bestelbus','Vaste activa',[20,45]],
-      ['Voorraad goederen','Vlottende activa',[20,90]],['Debiteuren','Vlottende activa',[8,40]],['Kas','Liquide middelen',[1,5]],['Bank','Liquide middelen',[5,30]]];
+      ['Voorraad goederen','Vlottende activa (zonder liquide middelen)',[20,90]],['Debiteuren','Vlottende activa (zonder liquide middelen)',[8,40]],['Kas','Liquide middelen',[1,5]],['Bank','Liquide middelen',[5,30]]];
     const P=[['Hypothecaire lening','Lang vreemd vermogen',[100,250]],['Onderhandse lening','Lang vreemd vermogen',[20,60]],['Crediteuren','Kort vreemd vermogen',[10,45]],['Rekening-courantkrediet','Kort vreemd vermogen',[5,25]]];
-    const keuze=['Vaste activa','Vlottende activa','Liquide middelen','Lang vreemd vermogen','Kort vreemd vermogen'];
+    const keuze=['Vaste activa','Vlottende activa (zonder liquide middelen)','Liquide middelen','Lang vreemd vermogen','Kort vreemd vermogen'];
     const posten=kiesN(A,5).concat(kiesN(P,2)).map(([n,c,[lo,hi]])=>({n,c,b:rond(lo*1000+Math.random()*(hi-lo)*1000,500)}));
     const act=posten.filter(p=>!p.c.includes('vermogen')).reduce((s,p)=>s+p.b,0), vv=posten.filter(p=>p.c.includes('vermogen')).reduce((s,p)=>s+p.b,0);
     if(act-vv<20000) posten.find(p=>p.c==='Vaste activa').b+=vv-act+rond(40000+Math.random()*60000,1000);
@@ -44,7 +46,7 @@ Object.assign(GENS,{
     const naam=pick(['Fietsenzaak Trapper','Bakkerij De Korenaar','Webwinkel Boxx','Sportzaak Vlam','Tuincentrum Groenrijk']);
     return {t:'schema', e:'A.balans', q:`Hieronder staan de balansposten van ${naam} op 1 januari. Geef bij elke post aan waar hij op de balans hoort. Bereken daarna het eigen vermogen.`,
       kop:['Post','Bedrag','Plaats op de balans'], rij:shuffle(posten).map(p=>({l:p.n,c:[eur(p.b),{s:keuze,a:p.c}]})).concat([{l:'Eigen vermogen',c:['?',{n:ev,ph:'€'}]},{l:'Balanstotaal',c:['',{n:totA,ph:'€'}]}]),
-      u:`Debet: vaste activa, vlottende activa en liquide middelen (samen ${eur(totA)}). Credit: eigen vermogen en vreemd vermogen. Eigen vermogen = ${gt(totA)} − ${gt(vv)} = ${eur(ev)}. Vierkantscontrole: debet = credit = ${eur(totA)}.`} },
+      u:`Debet: vaste activa, vlottende activa (zonder liquide middelen) en liquide middelen (samen ${eur(totA)}). Credit: eigen vermogen en vreemd vermogen. Eigen vermogen = ${gt(totA)} − ${gt(vv)} = ${eur(ev)}. Vierkantscontrole: debet = credit = ${eur(totA)}.`} },
 
   // 2. Balansmutaties: welke posten veranderen er?
   balansMutatie(){
