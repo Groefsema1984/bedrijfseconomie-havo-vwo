@@ -4,7 +4,9 @@
  * Installatie: zie HANDLEIDING-DOCENT.md, stap "Server installeren".
  */
 const CFG = {
-  DOCENT_CODE: 'VERANDER-MIJ', // code voor het docentenscherm in de app (zelf wijzigen!)
+  // Docentcode: zet hem bij voorkeur NIET hier, maar in Projectinstellingen > Scripteigenschappen als eigenschap
+  // DOCENT_CODE. Deze repo is openbaar. De waarde hieronder geldt alleen als die eigenschap ontbreekt.
+  DOCENT_CODE: 'VERANDER-MIJ',
   KLASSEN: ['H4', 'H5', 'V4', 'V5', 'V6'], // toegestane klassen (gelijk aan KLASSEN in de app; H.. = havo, V.. = vwo)
   MAX_MISLUKT: 10             // na zoveel foute herstelpogingen wordt herstellen geblokkeerd
 };
@@ -40,8 +42,18 @@ function blad_(naam, kop) {
 
 // ---------- Web-app ----------
 function doGet() { return uit_({ ok: true, app: 'bedrijfseconomie-havo-vwo' }); }
+// Wachttijd na een foute code: pas na het vrijgeven van het slot, zodat andere leerlingen niet meewachten.
+let WACHT_ = 0;
+function docentCode_() { return PropertiesService.getScriptProperties().getProperty('DOCENT_CODE') || CFG.DOCENT_CODE; }
+function eisDocent_(d) {
+  const code = docentCode_();
+  if (!code || code === 'VERANDER-MIJ') {
+    throw new Error('Stel eerst een eigen docentcode in (Scripteigenschap DOCENT_CODE, zie de handleiding)');
+  }
+  if (String(d.docentcode) !== String(code)) { WACHT_ = 1500; throw new Error('Onjuiste docentcode'); }
+}
 function doPost(e) {
-  const lock = LockService.getScriptLock();
+  const lock = LockService.getScriptLock(); WACHT_ = 0;
   try {
     lock.waitLock(20000);
     const d = JSON.parse(e.postData.contents);
@@ -52,11 +64,12 @@ function doPost(e) {
       case 'overzicht': return uit_(overzicht_(d));
       case 'vraagstats': return uit_(vraagstats_());
       case 'vraagbeheer': return uit_(vraagbeheer_(d));
+      case 'opdracht': return uit_(opdracht_(d));
       default: return uit_({ ok: false, fout: 'Onbekende actie' });
     }
   } catch (err) {
     return uit_({ ok: false, fout: String(err.message || err) });
-  } finally { try { lock.releaseLock(); } catch (x) {} }
+  } finally { try { lock.releaseLock(); } catch (x) {} if (WACHT_) Utilities.sleep(WACHT_); }
 }
 function uit_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -81,7 +94,7 @@ function herstel_(d) {
   const staat = leesStaat_(r.id) || {};
   staat.id = r.id; staat.code = String(d.code);
   log_(r.id, r.naam, r.klas, 'herstel', staat.xp || 0, Math.round((staat.tijd || 0) / 60));
-  return { ok: true, staat: staat };
+  return { ok: true, staat: staat, opdrachten: opdrachtenVoor_(r.klas, staat.groep) };
 }
 
 function sync_(d) {
@@ -91,6 +104,7 @@ function sync_(d) {
   const oud = leesStaat_(r.id);
   const nieuw = oud ? mergeStaat_(oud, binnen) : binnen;
   nieuw.id = r.id; nieuw.naam = r.naam; nieuw.klas = r.klas; // naam en klas bepaalt de server
+  nieuw.groep = groep_(nieuw.groep);                          // lesgroep kiest de leerling zelf (bijv. 5H2)
   delete nieuw.code;                                          // code niet in de data opslaan
   schrijfStaat_(r.id, nieuw);
   // samenvatting in Spelers
@@ -100,11 +114,11 @@ function sync_(d) {
     .concat(DOMEIN_IDS.map(function (k) { return sam.dom[k]; })).map(function (x) { return x === null ? '' : x; });
   sp.getRange(r.rij, 6, 1, rij.length).setValues([rij]);
   const terug = JSON.parse(JSON.stringify(nieuw)); terug.code = String(d.code);
-  return { ok: true, staat: terug };
+  return { ok: true, staat: terug, opdrachten: opdrachtenVoor_(r.klas, nieuw.groep) };
 }
 
 function overzicht_(d) {
-  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  eisDocent_(d);
   const sp = sheet_('Spelers'); const rijen = sp.getLastRow() > 1 ? sp.getRange(2, 1, sp.getLastRow() - 1, 4).getValues() : [];
   const data = {}; const db = sheet_('Data');
   if (db.getLastRow() > 1) db.getRange(2, 1, db.getLastRow() - 1, 6).getValues().forEach(function (x) {
@@ -114,7 +128,7 @@ function overzicht_(d) {
     const s = data[x[0]] || {}; s.id = x[0]; s.naam = x[1]; s.klas = x[2];
     const sam = samenvat_(s); sam.code = String(x[3]).replace(/^'/, ''); return sam;
   });
-  return { ok: true, spelers: spelers };
+  return { ok: true, spelers: spelers, opdrachten: alleOpdrachten_() };
 }
 
 // ---------- Vraagkwaliteit: de zelflerende vragenbank ----------
@@ -161,7 +175,7 @@ function leesBeheer_() {
   return o;
 }
 function vraagbeheer_(d) {
-  if (String(d.docentcode) !== String(CFG.DOCENT_CODE)) { Utilities.sleep(1500); throw new Error('Onjuiste docentcode'); }
+  eisDocent_(d);
   const id = String(d.id || '').slice(0, 120); if (!id) throw new Error('Geen vraag gekozen');
   const props = PropertiesService.getScriptProperties();
   if (d.status === 'uit' || d.status === 'aan') props.setProperty('VB:' + id, d.status); else props.deleteProperty('VB:' + id);
@@ -181,7 +195,7 @@ function controleerCode_(r, code) {
   const sp = sheet_('Spelers');
   if (r.mislukt >= CFG.MAX_MISLUKT) throw new Error('Te veel foute pogingen. Vraag je docent om je account vrij te geven.');
   if (String(code) !== r.code) {
-    sp.getRange(r.rij, KOL_MISLUKT).setValue(r.mislukt + 1); Utilities.sleep(1000);
+    sp.getRange(r.rij, KOL_MISLUKT).setValue(r.mislukt + 1); WACHT_ = 1000;
     throw new Error('De herstelcode klopt niet.');
   }
   if (r.mislukt) sp.getRange(r.rij, KOL_MISLUKT).setValue(0);
@@ -249,10 +263,64 @@ function samenvat_(s) {
   const dom = {}; DOMEIN_IDS.forEach(function (d) { const l = per[d]; dom[d] = l.length ? Math.round(l.reduce(function (x, y) { return x + y; }, 0) / l.length) : null; });
   const fout = {}; Object.keys(s.vr || {}).forEach(function (k) { if (s.vr[k].f) fout[k] = s.vr[k].f; });
   const lv = s.lv || {}; const toets = s.toets || {};
-  return { id: s.id, naam: s.naam, klas: s.klas, laatst: s.upd || 0, tijd: s.tijd || 0, tijdWeek: (s.week || {})[weekId_()] || 0,
+  return { id: s.id, naam: s.naam, klas: s.klas, groep: s.groep || '', laatst: s.upd || 0, tijd: s.tijd || 0, tijdWeek: (s.week || {})[weekId_()] || 0,
     xp: s.xp || 0, lv: lv, toets: toets, dom: dom, fout: fout, et: et,
     vr: s.vr || {}, week: s.week || {}, dag: s.dag || {}, nk: (s.kaarten || []).length, badges: s.badges || [],
     sprint: s.sprint || null, pt: s.pt || {}, exr: s.exr || {}, herhaal: (s.herhaal || []).length, aangemaakt: s.aangemaakt || 0, munten: (s.mVerd || 0) - (s.mUit || 0),
     brons: Object.keys(lv).filter(function (k) { return lv[k].best >= 6; }).length,
     toetsen: Object.keys(toets).filter(function (k) { return toets[k].klaar; }).length };
+}
+
+// ---------- Opdrachten (huiswerk met deadline) ----------
+// Een opdracht staat als Scripteigenschap 'OP:<id>' met JSON: {id, titel, klas, groep, w, lv, eis, deadline, gemaakt}.
+// klas = 'H5' enz. of 'alle'; groep = '' (hele klas) of een lesgroep zoals '5H2'; w = wereld-id (hoofdstuk);
+// lv = lijst level-ids ([] = alle levels van het hoofdstuk); eis = 'brons' (alle levels brons of beter) of 'toets' (eindtoets gehaald).
+function groep_(g) { return String(g || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12); }
+function alleOpdrachten_() {
+  const p = PropertiesService.getScriptProperties().getProperties(); const o = [];
+  Object.keys(p).forEach(function (k) { if (k.indexOf('OP:') === 0) { try { o.push(JSON.parse(p[k])); } catch (e) {} } });
+  return o.sort(function (a, b) { return String(a.deadline).localeCompare(String(b.deadline)); });
+}
+function opdrachtenVoor_(klas, groep) {
+  groep = groep_(groep);
+  return alleOpdrachten_().filter(function (o) {
+    return (o.klas === 'alle' || o.klas === klas) && (!o.groep || o.groep === groep);
+  });
+}
+function opdracht_(d) {
+  eisDocent_(d);
+  const props = PropertiesService.getScriptProperties();
+  if (d.wis) { props.deleteProperty('OP:' + String(d.wis).slice(0, 40)); return { ok: true, opdrachten: alleOpdrachten_() }; }
+  const o = d.opdracht || {};
+  const klas = o.klas === 'alle' || CFG.KLASSEN.indexOf(o.klas) >= 0 ? o.klas : null; if (!klas) throw new Error('Kies een klas');
+  if (!/^[a-z]{1,2}\d{1,2}$/.test(String(o.w || ''))) throw new Error('Kies een hoofdstuk');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(o.deadline || ''))) throw new Error('Kies een deadline');
+  const id = /^[A-Za-z0-9]{4,40}$/.test(String(o.id || '')) ? String(o.id) : rndTekst_(8);
+  const op = { id: id, titel: String(o.titel || '').slice(0, 80), klas: klas, groep: groep_(o.groep), w: String(o.w),
+    lv: (Array.isArray(o.lv) ? o.lv : []).slice(0, 40).map(function (x) { return String(x).slice(0, 40); }),
+    eis: o.eis === 'toets' ? 'toets' : 'brons', deadline: String(o.deadline), gemaakt: o.gemaakt || Date.now() };
+  props.setProperty('OP:' + id, JSON.stringify(op));
+  return { ok: true, opdrachten: alleOpdrachten_() };
+}
+
+// ---------- Onderhoud: logboek archiveren ----------
+// Verplaatst regels ouder dan 90 dagen uit 'Logboek' naar een apart archiefbestand op je Drive, zodat deze Sheet snel blijft.
+// Eenmalig draaien: installeerOnderhoud() (maakt een maandelijkse trigger). Handmatig kan ook: archiveerLogboek().
+function archiveerLogboek() {
+  const lb = sheet_('Logboek'); const n = lb.getLastRow() - 1; if (n < 1) return 0;
+  const grens = new Date(Date.now() - 90 * 864e5);
+  const rijen = lb.getRange(2, 1, n, 7).getValues();
+  let k = 0; while (k < rijen.length && rijen[k][0] instanceof Date && rijen[k][0] < grens) k++;
+  if (!k) return 0;
+  const props = PropertiesService.getScriptProperties(); let id = props.getProperty('ARCHIEF_ID'); let ar;
+  try { ar = id ? SpreadsheetApp.openById(id) : null; } catch (e) { ar = null; }
+  if (!ar) { ar = SpreadsheetApp.create('Bedrijfseconomie app - logboekarchief'); props.setProperty('ARCHIEF_ID', ar.getId());
+    ar.getSheets()[0].getRange(1, 1, 1, 7).setValues([['Tijd', 'Speler-ID', 'Naam', 'Klas', 'Actie', 'XP', 'Oefentijd (min)']]).setFontWeight('bold'); }
+  const b = ar.getSheets()[0]; b.getRange(b.getLastRow() + 1, 1, k, 7).setValues(rijen.slice(0, k));
+  lb.deleteRows(2, k);
+  return k;
+}
+function installeerOnderhoud() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'archiveerLogboek') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('archiveerLogboek').timeBased().onMonthDay(1).atHour(3).create();
 }

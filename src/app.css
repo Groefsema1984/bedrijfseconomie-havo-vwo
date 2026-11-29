@@ -1,7 +1,7 @@
 /* ===== Vellesan College huisstijl: oranje #F08A09, antraciet #171C24, Raleway =====
    Layout geïnspireerd op moderne nieuws-, shop- en sportdashboards: witte topnavigatie,
    grote fotokoppen met donkere overlay, fotokaarten en een dashboard in kolommen. */
-:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#e47f00;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
+:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#b35c00;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
   --schaduw:0 1px 2px rgba(23,28,36,.05),0 1px 0 rgba(23,28,36,.03);--kop:"Raleway","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13}
 body.th-zee{--acc:#1b8fb0;--knop:#167b98}
@@ -214,7 +214,7 @@ body[data-scherm=quiz] .topnav{position:static}
 #qz .top{padding-bottom:14px;border-bottom:1px solid var(--lijn)}
 #qz .top h1{font-size:20px}
 .koppel{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center}
-select,input[type=text],input[type=number],input[type=password]{font:inherit;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));border-radius:6px;background:var(--kaart);color:var(--ink);min-height:50px}
+select,input[type=text],input[type=number],input[type=password],input[type=date]{font:inherit;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));border-radius:6px;background:var(--kaart);color:var(--ink);min-height:50px}
 select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,input.fout{border-color:var(--fout);border-width:2px}
 .reken{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
@@ -326,3 +326,6 @@ th{font:800 12px var(--kop);text-transform:uppercase;letter-spacing:.05em;color:
 details.casusIntro{font-size:14px;color:var(--zacht);margin:0 0 8px}
 details.casusIntro summary{cursor:pointer;font-weight:600}
 .hint{display:block;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:10px;padding:8px 12px;font-size:15px}
+
+/* minder beweging voor wie dat in het systeem heeft ingesteld */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

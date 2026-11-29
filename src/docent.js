@@ -2,7 +2,7 @@
 // Haalt alle leerlingen op via de server (actie 'overzicht') en toont ze in tabbladen.
 // Werkt ook met een oudere server: velden die ontbreken worden overgeslagen.
 let dTab='overzicht', dSel=null, dWereld='alle';
-const DOC_KEY='ecohv-docent';
+const DOC_KEY='becohv-docent';   // eigen sleutel: de economie-app staat op hetzelfde adres
 
 SCHERMEN.docent = function(){
   let opgeslagen=''; try{ opgeslagen=sessionStorage.getItem(DOC_KEY)||'' }catch(e){}
@@ -25,6 +25,8 @@ function toonDocent(j){ D=j; D.opgehaald=Date.now(); go('docent'); tekenDocent()
 function dVernieuw(){ let c=''; try{c=sessionStorage.getItem(DOC_KEY)||''}catch(e){} if(c) laadDocent(c); else { D=null; go('docent') } }
 function dUitloggen(){ try{sessionStorage.removeItem(DOC_KEY)}catch(e){} D=null; dSel=null; go('docent') }
 
+// filter van de keuzelijst bovenaan: alle, een klas (H5) of een lesgroep ('g:5H2')
+const dFilter = s => dKlas==='alle' || s.klas===dKlas || (dKlas.startsWith('g:') && (s.groep||'')===dKlas.slice(2));
 // ---- berekeningen ----
 const etPct = et => { if(!et||!et.r||et.r.length<3) return null; let a=0,w=0; et.r.forEach((x,i)=>{a+=x*(i+1);w+=i+1}); return Math.round(a/w*100) };
 // levels met vragen; met een leerling erbij alleen de levels van zijn niveau (havo/vwo)
@@ -57,11 +59,13 @@ const tegel = (getal, label, sub) => `<div class="kaart" style="padding:14px"><d
 function tekenDocent(){
   const o=$('#dOut'); if(!o||!D) return;
   const klassen=[...new Set(D.spelers.map(s=>s.klas))].sort();
-  const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
+  const groepen=[...new Set(D.spelers.map(s=>s.groep).filter(Boolean))].sort();
+  const sp=D.spelers.filter(dFilter);
   const tabs=[['overzicht','Overzicht'],['klas','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
+  if(typeof dOpdrachten==='function') tabs.splice(1,0,['opdrachten','📌 Opdrachten']);
   if(typeof dSamenvatting==='function') tabs.push(['samenvat','📄 Samenvatting']);
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
-    <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
+    <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option value="${esc(k)}" ${k===dKlas?'selected':''}>${esc(klasLabel(k))}</option>`).join('')}${groepen.length?`<optgroup label="Lesgroepen">${groepen.map(g=>`<option value="g:${esc(g)}" ${'g:'+g===dKlas?'selected':''}>${esc(g)}</option>`).join('')}</optgroup>`:''}</select>
     ${tabs.map(([k,t])=>`<button class="knop ${dTab===k&&!dSel?'':'zacht'}" style="min-height:44px;padding:8px 14px" onclick="dTab='${k}';dSel=null;tekenDocent()">${t}</button>`).join('')}
     <span style="flex:1"></span>
     <span class="zacht" style="font-size:13px">Opgehaald ${new Date(D.opgehaald||Date.now()).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>
@@ -71,8 +75,8 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab](sp);
-  o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
+  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht,opdrachten:typeof dOpdrachten==='function'?dOpdrachten:dOverzicht}[dTab](sp);
+  o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'||dTab==='opdrachten'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 
 function dOverzicht(sp){
@@ -228,9 +232,9 @@ function dExamen(sp){
 }
 
 function dCsv(){
-  if(!D) return; const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
-  const kop=['Naam','Groep','ID','Herstelcode','Minuten deze week','Minuten totaal','Levels brons','Diplomas','Examen beheerst'].concat(DOMEINEN.map(d=>d.naam),['Laatst actief']);
-  const r=sp.map(s=>[s.naam,s.klas,s.id,s.code,minuten(s.tijdWeek),minuten(s.tijd),bronsN(s),diplomaN(s),s.vr?exBeheerst(s):''].concat(DOMEINEN.map(d=>(s.dom||{})[d.id]??''),[s.laatst?new Date(s.laatst).toLocaleDateString('nl-NL'):'']));
+  if(!D) return; const sp=D.spelers.filter(dFilter);
+  const kop=['Naam','Klas','Lesgroep','ID','Herstelcode','Minuten deze week','Minuten totaal','Levels brons','Diplomas','Examen beheerst'].concat(DOMEINEN.map(d=>d.naam),['Laatst actief']);
+  const r=sp.map(s=>[s.naam,s.klas,s.groep||'',s.id,s.code,minuten(s.tijdWeek),minuten(s.tijd),bronsN(s),diplomaN(s),s.vr?exBeheerst(s):''].concat(DOMEINEN.map(d=>(s.dom||{})[d.id]??''),[s.laatst?new Date(s.laatst).toLocaleDateString('nl-NL'):'']));
   const csv='﻿'+[kop].concat(r).map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`bedrijfseconomiehv_${dKlas}_${vandaag()}.csv`; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`bedrijfseconomiehv_${dKlas.replace('g:','')}_${vandaag()}.csv`; a.click();
 }

@@ -66,13 +66,34 @@ Dit is een **eigen** Sheet, los van de economie-apps, zodat de leerlingen en het
 
 1. Ga naar sheets.google.com en maak een nieuwe lege spreadsheet, bijvoorbeeld "Bedrijfseconomie havo/vwo – server". Deel hem met niemand.
 2. Kies **Extensies > Apps Script**. Verwijder de voorbeeldcode en plak de inhoud van `server/Code.gs`. Klik op Opslaan.
-3. Pas bovenaan `CFG` aan: `DOCENT_CODE` (jouw code voor het docentenscherm, bijvoorbeeld 4 cijfers) en eventueel `KLASSEN`.
+3. Stel je docentcode in via **Projectinstellingen (tandwiel) > Scripteigenschappen > Scripteigenschap toevoegen**:
+   eigenschap `DOCENT_CODE`, waarde jouw code. Zet hem niet in de code zelf: deze repo is openbaar. Zolang er geen eigen
+   code is ingesteld, weigert de server het docentenscherm. Pas eventueel `KLASSEN` aan in `CFG`.
    Wil je andere klasnamen (bijvoorbeeld H5A, H5B), zet ze dan ook in `src/core.js` bij `KLASSEN`. Laat ze met H of V beginnen.
 4. Kies de functie **setup** en klik op **Uitvoeren**. Geef toestemming (Geavanceerd > Ga naar … > Toestaan).
 5. **Implementeren > Nieuwe implementatie > Web-app**. Uitvoeren als: *Ikzelf*. Toegang: *Iedereen*. Kopieer de URL (eindigt op `/exec`).
 6. Stuur de URL naar Claude. Die zet hem in de app (`DATA_ENDPOINT_URL`) en zet de nieuwe versie online.
 
 Zonder server-URL draait de app in testmodus: alles staat dan alleen op het apparaat.
+
+### Server bijwerken na een nieuwe versie van `server/Code.gs`
+
+1. Open de Sheet, **Extensies > Apps Script**, vervang alle code door de nieuwe `server/Code.gs` en klik op Opslaan.
+2. **Implementeren > Implementaties beheren > potloodje > Versie: Nieuwe versie > Implementeren.** Zo blijft de URL gelijk.
+3. Controleer of de scripteigenschap `DOCENT_CODE` er staat (zie stap 3 hierboven).
+4. Eenmalig: kies de functie **installeerOnderhoud** en klik op **Uitvoeren**. Elke maand verhuist het logboek dan alles ouder
+   dan 90 dagen naar een apart archiefbestand op je Drive, zodat de Sheet snel blijft.
+
+## Lesgroepen en opdrachten
+
+- **Lesgroep**: een leerling vult bij het aanmaken van zijn account (of later op het Account-scherm) zijn lesgroep in, bijvoorbeeld
+  5H2. Spreek met de klas af hoe ze hem schrijven. In het dashboard staat de lesgroep in de keuzelijst bovenaan, onder *Lesgroepen*,
+  en in de CSV-export.
+- **Opdracht klaarzetten**: tabblad **📌 Opdrachten** in het dashboard. Kies klas, eventueel lesgroep, hoofdstuk, wat er af moet
+  (alle of een paar levels brons of beter, of de eindtoets van het hoofdstuk) en een deadline. De leerling ziet de opdracht bovenaan
+  zijn startscherm met zijn voortgang en de dagen tot de deadline. In het dashboard klap je een opdracht open en zie je per leerling
+  wie klaar is. Een opdracht verdwijnt bij de leerling een week na de deadline als hij klaar is.
+- Opdrachten werken pas als de nieuwe server is geïnstalleerd (zie *Server bijwerken*).
 
 ## Zo raakt er niets kwijt, op de iPad en privacy
 

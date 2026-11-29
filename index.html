@@ -16,7 +16,7 @@
 /* ===== Vellesan College huisstijl: oranje #F08A09, antraciet #171C24, Raleway =====
    Layout geïnspireerd op moderne nieuws-, shop- en sportdashboards: witte topnavigatie,
    grote fotokoppen met donkere overlay, fotokaarten en een dashboard in kolommen. */
-:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#e47f00;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
+:root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#b35c00;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;
   --schaduw:0 1px 2px rgba(23,28,36,.05),0 1px 0 rgba(23,28,36,.03);--kop:"Raleway","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 body.th-nacht{--bg:#12161d;--kaart:#1d232c;--ink:#eef0f4;--zacht:#a7afbf;--lijn:#2f3744;--donker:#0b0e13}
 body.th-zee{--acc:#1b8fb0;--knop:#167b98}
@@ -229,7 +229,7 @@ body[data-scherm=quiz] .topnav{position:static}
 #qz .top{padding-bottom:14px;border-bottom:1px solid var(--lijn)}
 #qz .top h1{font-size:20px}
 .koppel{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center}
-select,input[type=text],input[type=number],input[type=password]{font:inherit;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));border-radius:6px;background:var(--kaart);color:var(--ink);min-height:50px}
+select,input[type=text],input[type=number],input[type=password],input[type=date]{font:inherit;width:100%;padding:13px 14px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));border-radius:6px;background:var(--kaart);color:var(--ink);min-height:50px}
 select:focus,input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
 select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,input.fout{border-color:var(--fout);border-width:2px}
 .reken{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:700}
@@ -342,11 +342,14 @@ details.casusIntro{font-size:14px;color:var(--zacht);margin:0 0 8px}
 details.casusIntro summary{cursor:pointer;font-weight:600}
 .hint{display:block;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:10px;padding:8px 12px;font-size:15px}
 
+/* minder beweging voor wie dat in het systeem heeft ingesteld */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <header class="topnav"><div class="rij1">
- <button class="logo" onclick="if(S&&S.naam&&scherm!=='quiz')go('home')" aria-label="Naar de startpagina"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#f08a09"/><path d="M12 12 L21 31 L30 12" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lw"><b>vellesan</b><small>college</small></span><span class="vak">Economie havo/vwo</span></button>
+ <button class="logo" onclick="if(S&&S.naam&&scherm!=='quiz')go('home')" aria-label="Naar de startpagina"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#f08a09"/><path d="M12 12 L21 31 L30 12" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lw"><b>vellesan</b><small>college</small></span><span class="vak">Bedrijfseconomie havo/vwo</span></button>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
@@ -64796,7 +64799,7 @@ async function sync(){
   if(!serverModus()||!S||!S.id||bezig) return; bezig=true;
   try{
     const j = await api('sync',{id:S.id, code:S.code, staat:S});
-    const terug = j.staat; S = mergeStaat(S, terug); S.id=terug.id||S.id; S.code=S.code||terug.code;
+    const terug = j.staat; if(j.opdrachten&&typeof zetOpdrachten==='function') zetOpdrachten(j.opdrachten); S = mergeStaat(S, terug); S.id=terug.id||S.id; S.code=S.code||terug.code;
     try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){}
     vuil=false; syncStatus='ok'; syncTijd=Date.now();
   }catch(e){ syncStatus='fout'; syncFout=e.message; planSync(60000) }
@@ -64965,13 +64968,14 @@ welkom(){
     <ul class="usp"><li>Hoofdstuk voor hoofdstuk</li><li>Havo en vwo</li><li>Je voortgang blijft bewaard</li></ul></div></div></section>
    <div class="wrap" id="aanmelden" style="max-width:1000px"><div class="welkom-grid">
    <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
-    <label class="label">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
-    <label class="label">Je klas</label><select id="wKlas">${opties}</select>
+    <label class="label" for="wNaam">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
+    <label class="label" for="wKlas">Je klas</label><select id="wKlas">${opties}</select>
+    <label class="label" for="wGroep">Lesgroep <span class="zacht">(alleen als je docent dat vraagt, bijv. 5H2)</span></label><input type="text" id="wGroep" autocapitalize="characters" maxlength="12">
     <div class="voet"><button class="knop vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div>
    ${serverModus()?`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
     <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuwe iPad, of de app opnieuw geopend? Vul je speler-ID en herstelcode in. Je voortgang komt terug.</p>
-    <label class="label">Speler-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. H5-K7QD">
-    <label class="label">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
+    <label class="label" for="hId">Speler-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. H5-K7QD">
+    <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6">
     <div class="voet"><button class="knop zacht vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>`:
    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">De voortgang staat alleen op dit apparaat.</p></div>`}</div>
    <p class="zacht mid" style="font-size:14px;margin-top:24px">Tip voor de iPad: open de link in Safari, tik op het deel-icoon en kies "Zet op beginscherm". Open de app daarna altijd vanaf het beginscherm.</p></div>${VOET()}`;
@@ -65027,6 +65031,7 @@ home(){
      <h2>${esc(vw.naam)}</h2>
      <p>${vl?`Volgende level: <b>${esc(vl.naam)}</b> · ${esc(vl.kort)}`:'Bekijk je levels en de eindtoets.'}</p>
      <span class="knop">${vl?'Verder oefenen':'Naar '+vw.naam}</span></button>
+    ${typeof opdrachtenKaart==='function'?opdrachtenKaart():''}
     ${perDomein}
    </main>
    <aside class="rechts">
@@ -65113,6 +65118,7 @@ account(){
   return `<div class="wrap" style="max-width:640px">${kop('Account','go(\'home\')')}
    <div class="kaart"><p style="margin-top:0"><b>${esc(S.naam)}</b> · ${esc(S.klas)}</p>
     ${S.alles?`<label class="label">Docentaccount: bekijk als klas</label><select onchange="S.klas=this.value;bewaar();go('account')">${KLASSEN.map(k=>`<option${k===S.klas?' selected':''}>${k}</option>`).join('')}</select>`:''}
+    ${typeof lesgroepVeld==='function'&&serverModus()?lesgroepVeld():''}
     <p class="zacht" style="margin-bottom:2px">Speler-ID</p><div class="code">${esc(S.id||'–')}</div>
     <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>
     <p id="syncStat" style="margin-top:12px">${st}</p>
@@ -65124,7 +65130,7 @@ account(){
 },
 docent(){
   return `<div class="wrap">${kop('Docent','go(\'home\')')}<div class="kaart" style="max-width:420px">
-   ${serverModus()?`<label class="label" style="margin-top:0">Docentcode</label><input type="password" id="dCode" inputmode="numeric">
+   ${serverModus()?`<label class="label" for="dCode" style="margin-top:0">Docentcode</label><input type="password" id="dCode" inputmode="numeric">
    <div class="voet"><button class="knop" onclick="laadDocent()">Open overzicht</button></div>`:`<p style="margin-top:0">Het klassenoverzicht werkt zodra de server is gekoppeld. Nu zie je alleen dit apparaat.</p><button class="knop" onclick="toonDocent({spelers:[samenvatLokaal()]})">Toon dit apparaat</button>`}</div><div id="dOut"></div></div>`;
 }
 };
@@ -65136,7 +65142,7 @@ async function nieuwAccount(){
   if(accountBezig) return;                       // nog een tik terwijl de server bezig is: negeren
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in'); return }
-  const st=nieuweStaat(); st.naam=naam; st.klas=klas;
+  const st=nieuweStaat(); st.naam=naam; st.klas=klas; if($('#wGroep')&&typeof groepNorm==='function') st.groep=groepNorm($('#wGroep').value);
   if(serverModus()){
     accountBezig=true; const knop=$('#wMaak'); if(knop){ knop.disabled=true; knop.textContent='Account wordt gemaakt… even geduld' }
     try{
@@ -65152,7 +65158,7 @@ async function nieuwAccount(){
 async function herstelAccount(){
   const id=$('#hId').value.trim().toUpperCase(), code=$('#hCode').value.trim();
   if(!id||!/^\d{6}$/.test(code)){ melding('Vul je speler-ID en de 6 cijfers in'); return }
-  try{ const j=await api('herstel',{id,code}); S=Object.assign(nieuweStaat(),j.staat); S.id=id; S.code=code; neemWeesMee(); bewaar(false); zetThema(); melding('Welkom terug, je voortgang is hersteld!'); go('home') }
+  try{ const j=await api('herstel',{id,code}); if(j.opdrachten&&typeof zetOpdrachten==='function') zetOpdrachten(j.opdrachten); S=Object.assign(nieuweStaat(),j.staat); S.id=id; S.code=code; neemWeesMee(); bewaar(false); zetThema(); melding('Welkom terug, je voortgang is hersteld!'); go('home') }
   catch(e){ melding(e.message,4000) }
 }
 function exportBestand(){
@@ -65364,7 +65370,7 @@ function samenvatLokaal(){ return samenvat(S) }
 function samenvat(s){ // zelfde berekening als op de server
   const dom={}; DOMEINEN.forEach(d=>{ const sc=Object.keys(EINDTERMEN).filter(k=>EINDTERMEN[k].d===d.id).map(k=>{const et=(s.et||{})[k]; if(!et||et.r.length<3) return null; let a=0,w=0; et.r.forEach((x,i)=>{a+=x*(i+1);w+=i+1}); return Math.round(a/w*100)}).filter(x=>x!==null); dom[d.id]=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null });
   const fout={}; Object.entries(s.vr||{}).forEach(([k,r])=>{ if(r.f) fout[k]=r.f });
-  return {id:s.id,naam:s.naam,klas:s.klas,code:s.code,laatst:s.upd,tijd:s.tijd||0,tijdWeek:(s.week||{})[weekId()]||0,xp:s.xp||0,lv:s.lv||{},toets:s.toets||{},dom,fout,et:s.et||{},vr:s.vr||{},week:s.week||{},dag:s.dag||{},nk:(s.kaarten||[]).length,badges:s.badges||[],sprint:s.sprint||null,herhaal:(s.herhaal||[]).length,aangemaakt:s.aangemaakt||0,munten:(s.mVerd||0)-(s.mUit||0)};
+  return {id:s.id,naam:s.naam,klas:s.klas,groep:s.groep||'',code:s.code,laatst:s.upd,tijd:s.tijd||0,tijdWeek:(s.week||{})[weekId()]||0,xp:s.xp||0,lv:s.lv||{},toets:s.toets||{},dom,fout,et:s.et||{},vr:s.vr||{},week:s.week||{},dag:s.dag||{},nk:(s.kaarten||[]).length,badges:s.badges||[],sprint:s.sprint||null,herhaal:(s.herhaal||[]).length,aangemaakt:s.aangemaakt||0,munten:(s.mVerd||0)-(s.mUit||0)};
 }
 async function laadDocent(){ const c=$('#dCode').value.trim(); try{ const j=await api('overzicht',{docentcode:c}); toonDocent(j) }catch(e){ melding(e.message,4000) } }
 let D=null, dKlas='alle', dSort='week';
@@ -65501,7 +65507,7 @@ function printExamen(){
 // Haalt alle leerlingen op via de server (actie 'overzicht') en toont ze in tabbladen.
 // Werkt ook met een oudere server: velden die ontbreken worden overgeslagen.
 let dTab='overzicht', dSel=null, dWereld='alle';
-const DOC_KEY='ecohv-docent';
+const DOC_KEY='becohv-docent';   // eigen sleutel: de economie-app staat op hetzelfde adres
 
 SCHERMEN.docent = function(){
   let opgeslagen=''; try{ opgeslagen=sessionStorage.getItem(DOC_KEY)||'' }catch(e){}
@@ -65524,6 +65530,8 @@ function toonDocent(j){ D=j; D.opgehaald=Date.now(); go('docent'); tekenDocent()
 function dVernieuw(){ let c=''; try{c=sessionStorage.getItem(DOC_KEY)||''}catch(e){} if(c) laadDocent(c); else { D=null; go('docent') } }
 function dUitloggen(){ try{sessionStorage.removeItem(DOC_KEY)}catch(e){} D=null; dSel=null; go('docent') }
 
+// filter van de keuzelijst bovenaan: alle, een klas (H5) of een lesgroep ('g:5H2')
+const dFilter = s => dKlas==='alle' || s.klas===dKlas || (dKlas.startsWith('g:') && (s.groep||'')===dKlas.slice(2));
 // ---- berekeningen ----
 const etPct = et => { if(!et||!et.r||et.r.length<3) return null; let a=0,w=0; et.r.forEach((x,i)=>{a+=x*(i+1);w+=i+1}); return Math.round(a/w*100) };
 // levels met vragen; met een leerling erbij alleen de levels van zijn niveau (havo/vwo)
@@ -65556,11 +65564,13 @@ const tegel = (getal, label, sub) => `<div class="kaart" style="padding:14px"><d
 function tekenDocent(){
   const o=$('#dOut'); if(!o||!D) return;
   const klassen=[...new Set(D.spelers.map(s=>s.klas))].sort();
-  const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
+  const groepen=[...new Set(D.spelers.map(s=>s.groep).filter(Boolean))].sort();
+  const sp=D.spelers.filter(dFilter);
   const tabs=[['overzicht','Overzicht'],['klas','Klassikaal'],['leerlingen','Leerlingen'],['vragen','Vragen'],['kwaliteit','Vraagkwaliteit'],['eindtermen','Eindtermen'],['examen','Examentrainer']];
+  if(typeof dOpdrachten==='function') tabs.splice(1,0,['opdrachten','📌 Opdrachten']);
   if(typeof dSamenvatting==='function') tabs.push(['samenvat','📄 Samenvatting']);
   const kopbalk=`<div class="voet" style="justify-content:flex-start;margin:0 0 12px;align-items:center">
-    <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option ${k===dKlas?'selected':''}>${esc(k)}</option>`).join('')}</select>
+    <select style="max-width:170px" onchange="dKlas=this.value;dSel=null;tekenDocent()"><option value="alle">Alle groepen</option>${klassen.map(k=>`<option value="${esc(k)}" ${k===dKlas?'selected':''}>${esc(klasLabel(k))}</option>`).join('')}${groepen.length?`<optgroup label="Lesgroepen">${groepen.map(g=>`<option value="g:${esc(g)}" ${'g:'+g===dKlas?'selected':''}>${esc(g)}</option>`).join('')}</optgroup>`:''}</select>
     ${tabs.map(([k,t])=>`<button class="knop ${dTab===k&&!dSel?'':'zacht'}" style="min-height:44px;padding:8px 14px" onclick="dTab='${k}';dSel=null;tekenDocent()">${t}</button>`).join('')}
     <span style="flex:1"></span>
     <span class="zacht" style="font-size:13px">Opgehaald ${new Date(D.opgehaald||Date.now()).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>
@@ -65570,8 +65580,8 @@ function tekenDocent(){
     <button class="knop zacht" style="min-height:44px;padding:8px 14px" onclick="dUitloggen()">Uitloggen</button></div>`;
   let inhoud;
   if(dSel){ const s=D.spelers.find(x=>x.id===dSel); inhoud=s?dLeerling(s):'' }
-  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht}[dTab](sp);
-  o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
+  else inhoud = {overzicht:dOverzicht,klas:dKlassikaal,leerlingen:dLeerlingen,vragen:dVragen,kwaliteit:dKwaliteit,eindtermen:dEindtermen,examen:dExamen,samenvat:typeof dSamenvatting==='function'?dSamenvatting:dOverzicht,opdrachten:typeof dOpdrachten==='function'?dOpdrachten:dOverzicht}[dTab](sp);
+  o.innerHTML=kopbalk+(sp.length||dSel||dTab==='samenvat'||dTab==='opdrachten'?inhoud:'<div class="kaart"><p class="zacht" style="margin:0">Nog geen leerlingen in deze groep.</p></div>');
 }
 
 function dOverzicht(sp){
@@ -65727,11 +65737,11 @@ function dExamen(sp){
 }
 
 function dCsv(){
-  if(!D) return; const sp=D.spelers.filter(s=>dKlas==='alle'||s.klas===dKlas);
-  const kop=['Naam','Groep','ID','Herstelcode','Minuten deze week','Minuten totaal','Levels brons','Diplomas','Examen beheerst'].concat(DOMEINEN.map(d=>d.naam),['Laatst actief']);
-  const r=sp.map(s=>[s.naam,s.klas,s.id,s.code,minuten(s.tijdWeek),minuten(s.tijd),bronsN(s),diplomaN(s),s.vr?exBeheerst(s):''].concat(DOMEINEN.map(d=>(s.dom||{})[d.id]??''),[s.laatst?new Date(s.laatst).toLocaleDateString('nl-NL'):'']));
+  if(!D) return; const sp=D.spelers.filter(dFilter);
+  const kop=['Naam','Klas','Lesgroep','ID','Herstelcode','Minuten deze week','Minuten totaal','Levels brons','Diplomas','Examen beheerst'].concat(DOMEINEN.map(d=>d.naam),['Laatst actief']);
+  const r=sp.map(s=>[s.naam,s.klas,s.groep||'',s.id,s.code,minuten(s.tijdWeek),minuten(s.tijd),bronsN(s),diplomaN(s),s.vr?exBeheerst(s):''].concat(DOMEINEN.map(d=>(s.dom||{})[d.id]??''),[s.laatst?new Date(s.laatst).toLocaleDateString('nl-NL'):'']));
   const csv='﻿'+[kop].concat(r).map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`bedrijfseconomiehv_${dKlas}_${vandaag()}.csv`; a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`bedrijfseconomiehv_${dKlas.replace('g:','')}_${vandaag()}.csv`; a.click();
 }
 
 // ===== Extra leermiddelen =====
@@ -67190,6 +67200,101 @@ function dKwaliteit(sp) {
     ${tabs.map(([k, t]) => `<button class="knop ${vkFilter === k ? '' : 'zacht'}" style="min-height:40px;padding:6px 12px" onclick="vkFilter='${k}';tekenDocent()">${t}</button>`).join('')}</div>
     <div class="kaart">${lijst.length ? lijst.slice(0, 60).map(kaart).join('') : '<p class="zacht" style="margin:0">Geen vragen in deze lijst.</p>'}${lijst.length > 60 ? `<p class="zacht">… en nog ${lijst.length - 60}.</p>` : ''}</div>
     ${varianten.length ? `<div class="sectie">Nieuw gemaakte vervangvragen</div><div class="kaart">${varianten.map(x => `<div class="rij"><b style="min-width:52px">${pct(x.c.p)} goed</b><span style="flex:1;font-size:14px">Variant van: ${esc(x.orig.q || '')}</span><span class="zacht" style="font-size:13px">${x.c.tot} pogingen · origineel ${pct((vkCijfers(x.orig.id, bron) || {}).p)}</span></div>`).join('')}</div>` : ''}`;
+}
+
+// ===== Lesgroepen en opdrachten =====
+// Lesgroep: de leerling vult zelf zijn lesgroep in (bijv. 5H2), bij het aanmaken van het account of later op het Account-scherm.
+// Opdracht: de docent zet in het dashboard een hoofdstuk (of een paar levels) klaar voor een klas of lesgroep, met een deadline.
+// De server stuurt bij elke sync de opdrachten van de leerling mee; zonder server (of met een oude server) zie je er geen.
+const OPDR_KEY = KEY + '-opdr';
+let OPDR = []; try{ OPDR = JSON.parse(localStorage.getItem(OPDR_KEY)||'[]')||[] }catch(e){ OPDR=[] }
+function zetOpdrachten(l){ if(!Array.isArray(l)) return; OPDR=l; try{ localStorage.setItem(OPDR_KEY,JSON.stringify(l)) }catch(e){} }
+const groepNorm = g => String(g||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12);
+
+// levels die bij een opdracht horen, voor het niveau van leerling s
+function opLevels(op, s){ const alle=lvsVoor(op.w, niveauVan(s.klas)).filter(l=>speelbaar(l)&&l.vragen.length);
+  return op.lv&&op.lv.length ? alle.filter(l=>op.lv.includes(l.id)) : alle }
+function opStatus(op, s){
+  const lvs=opLevels(op,s), lv=s.lv||{};
+  const klaar=lvs.filter(l=>(lv[l.id]||{}).best>=MEDAIL[0].min).length;
+  const toets=!!((s.toets||{})[op.w]||{}).klaar;
+  const af = op.eis==='toets' ? toets : (lvs.length>0&&klaar===lvs.length);
+  return {klaar, totaal:lvs.length, toets, af};
+}
+const opDagen = op => Math.ceil((new Date(op.deadline+'T23:59:59')-Date.now())/864e5);
+const opDatum = op => new Date(op.deadline+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'});
+const opTitel = op => { const W=WERELDEN.find(w=>w.id===op.w); return op.titel || (W?`${W.lab} · ${W.naam}`:op.w) };
+function opEisTekst(op, st){ return op.eis==='toets' ? (st.toets?'Eindtoets gehaald':'Haal de eindtoets van dit hoofdstuk') : `${st.klaar} van ${st.totaal} levels brons of beter` }
+
+// kaart op het startscherm van de leerling
+function opdrachtenKaart(){
+  if(!S||!OPDR.length) return '';
+  const mijn=OPDR.filter(o=>(o.klas==='alle'||o.klas===S.klas)&&(!o.groep||o.groep===groepNorm(S.groep)))
+    .map(o=>({o,st:opStatus(o,S),d:opDagen(o)})).filter(x=>!(x.st.af&&x.d<-7)).sort((a,b)=>a.st.af-b.st.af||a.d-b.d);
+  if(!mijn.length) return '';
+  return `<div class="sectie">📌 Opdrachten van je docent</div><div class="kaart opdrachten">${mijn.map(({o,st,d})=>{
+      const pct=o.eis==='toets'?(st.toets?100:0):Math.round(st.klaar/Math.max(1,st.totaal)*100);
+      const wanneer=st.af?'✅ Klaar':d<0?`<b style="color:var(--fout)">Te laat (${opDatum(o)})</b>`:d===0?'<b style="color:var(--fout)">Vandaag</b>':`Inleveren ${opDatum(o)}${d<=3?` · <b>nog ${d} dag${d===1?'':'en'}</b>`:''}`;
+      return `<button class="linkrij opdracht" onclick="go('wereld','${esc(o.w)}')"><span style="flex:1;text-align:left"><b>${esc(opTitel(o))}</b><br>
+        <small class="zacht">${opEisTekst(o,st)} · ${wanneer}</small><span class="balk" style="display:block;margin-top:6px"><i style="width:${pct}%"></i></span></span><span>›</span></button>` }).join('')}</div>`;
+}
+
+// ---- lesgroep op het Account-scherm ----
+function lesgroepVeld(){
+  return `<label class="label" for="aGroep">Lesgroep <span class="zacht">(alleen als je docent dat vraagt, bijv. 5H2)</span></label>
+   <div style="display:flex;gap:8px"><input type="text" id="aGroep" value="${esc(S.groep||'')}" autocapitalize="characters" maxlength="12" style="flex:1">
+   <button class="knop zacht" onclick="zetLesgroep($('#aGroep').value)">Bewaar</button></div>`;
+}
+function zetLesgroep(g){ S.groep=groepNorm(g); bewaar(); melding(S.groep?'Lesgroep '+S.groep+' bewaard':'Lesgroep gewist'); sync() }
+
+// ---- docent: tabblad Opdrachten ----
+let dOpForm={klas:'',groep:'',w:'',eis:'brons',deadline:'',titel:'',lv:[]};
+function dOpdrachten(sp){
+  const ops=(D&&D.opdrachten)||null;
+  if(!serverModus()) return '<div class="kaart"><p class="zacht" style="margin:0">Opdrachten werken alleen met de server.</p></div>';
+  if(!ops) return `<div class="kaart"><p style="margin:0">De server kent nog geen opdrachten. Zet de nieuwste versie van <code>server/Code.gs</code> in je Apps Script en maak een nieuwe implementatie (zie de handleiding).</p></div>`;
+  const f=dOpForm;
+  if(!f.klas){ // standaard: de klas of lesgroep die bovenaan is gekozen, anders de klas met de meeste leerlingen
+    if(KLASSEN.includes(dKlas)) f.klas=dKlas;
+    else if(dKlas.startsWith('g:')){ f.groep=dKlas.slice(2); const s=D.spelers.find(x=>x.groep===f.groep); f.klas=s?s.klas:KLASSEN[0] }
+    else { const tel={}; D.spelers.forEach(s=>tel[s.klas]=(tel[s.klas]||0)+1); f.klas=Object.keys(tel).sort((a,b)=>tel[b]-tel[a])[0]||KLASSEN[0] } }
+  const n=f.klas==='alle'?'hv':niveauVan(f.klas);
+  const ws=WERELDEN.filter(w=>n==='hv'?!w.niv:(!w.niv||w.niv===n)).filter(w=>lvsVoor(w.id,n==='hv'?'h':n).some(speelbaar));
+  if(!ws.some(w=>w.id===f.w)) { f.w=ws[0]?ws[0].id:''; f.lv=[] }
+  const lvs=f.w?lvsVoor(f.w,n==='hv'?'h':n).filter(l=>speelbaar(l)&&l.vragen.length):[];
+  const groepen=[...new Set(D.spelers.map(s=>s.groep).filter(Boolean))].sort();
+  const form=`<div class="kaart"><b>Nieuwe opdracht</b>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px">
+     <div><label class="label" for="opKlas">Klas</label><select id="opKlas" onchange="dOpForm.klas=this.value;tekenDocent()">${KLASSEN.map(k=>`<option value="${k}"${k===f.klas?' selected':''}>${esc(klasLabel(k))}</option>`).join('')}<option value="alle"${f.klas==='alle'?' selected':''}>Alle klassen (H1 t/m H7)</option></select></div>
+     <div><label class="label" for="opGroep">Lesgroep (leeg = hele klas)</label><input type="text" id="opGroep" list="opGroepen" value="${esc(f.groep)}" oninput="dOpForm.groep=this.value" autocapitalize="characters"><datalist id="opGroepen">${groepen.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></div>
+     <div><label class="label" for="opW">Hoofdstuk</label><select id="opW" onchange="dOpForm.w=this.value;dOpForm.lv=[];tekenDocent()">${ws.map(w=>`<option value="${w.id}"${w.id===f.w?' selected':''}>H${w.nr} ${esc(w.naam)}</option>`).join('')}</select></div>
+     <div><label class="label" for="opEis">Wat moet af?</label><select id="opEis" onchange="dOpForm.eis=this.value;tekenDocent()"><option value="brons"${f.eis==='brons'?' selected':''}>Levels brons of beter</option><option value="toets"${f.eis==='toets'?' selected':''}>Eindtoets van het hoofdstuk</option></select></div>
+     <div><label class="label" for="opDl">Deadline</label><input id="opDl" type="date" value="${esc(f.deadline)}" onchange="dOpForm.deadline=this.value"></div>
+     <div><label class="label" for="opT">Titel (mag leeg)</label><input type="text" id="opT" value="${esc(f.titel)}" oninput="dOpForm.titel=this.value" placeholder="bijv. Huiswerk week 49"></div>
+    </div>
+    ${f.eis==='brons'&&lvs.length?`<p class="zacht" style="margin:12px 0 4px;font-size:14px">Levels (niets aangevinkt = alle ${lvs.length} levels):</p><div style="display:flex;flex-wrap:wrap;gap:6px 16px">${lvs.map(l=>`<label style="font-size:14px"><input type="checkbox" ${f.lv.includes(l.id)?'checked':''} onchange="dOpForm.lv=this.checked?dOpForm.lv.concat('${l.id}'):dOpForm.lv.filter(x=>x!=='${l.id}')"> ${esc(l.naam)}</label>`).join('')}</div>`:''}
+    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="dOpBewaar()">Opdracht klaarzetten</button></div></div>`;
+  const lijst=ops.length?ops.map(o=>{
+      const doel=D.spelers.filter(s=>(o.klas==='alle'||s.klas===o.klas)&&(!o.groep||groepNorm(s.groep)===o.groep));
+      const st=doel.map(s=>({s,st:opStatus(o,s)})).sort((a,b)=>a.st.af-b.st.af||a.s.naam.localeCompare(b.s.naam));
+      const af=st.filter(x=>x.st.af).length, d=opDagen(o);
+      return `<details class="kaart" style="margin-top:12px"><summary style="cursor:pointer"><b>${esc(opTitel(o))}</b> · ${esc(o.klas==='alle'?'alle klassen':klasLabel(o.klas))}${o.groep?' · '+esc(o.groep):''} · ${opDatum(o)}${d<0?' (verlopen)':''}
+        <span style="float:right"><b style="color:${kleurScore(doel.length?af/doel.length*100:null)}">${af} van ${doel.length} klaar</b></span></summary>
+        <p class="zacht" style="font-size:14px">${o.eis==='toets'?'Eindtoets van het hoofdstuk':(o.lv&&o.lv.length?o.lv.length+' levels brons of beter':'Alle levels brons of beter')}</p>
+        ${st.map(({s,st})=>`<div class="rij"><a href="#" onclick="dSel='${esc(s.id)}';tekenDocent();return false" style="color:var(--acc);font-weight:700">${esc(s.naam)}</a><span class="zacht" style="font-size:13px;margin-left:8px">${esc(s.groep||s.klas)}</span><span style="flex:1"></span><span style="font-size:14px">${st.af?'✅':o.eis==='toets'?'❌ nog niet':st.klaar+' / '+st.totaal}</span></div>`).join('')||'<p class="zacht">Nog geen leerlingen in deze groep.</p>'}
+        <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="dOpWis('${esc(o.id)}')">Verwijder opdracht</button></div></details>` }).join(''):'<p class="zacht">Nog geen opdrachten.</p>';
+  return form+'<div class="sectie">Klaargezette opdrachten</div>'+lijst;
+}
+function dCodeNu(){ try{ return sessionStorage.getItem(DOC_KEY)||'' }catch(e){ return '' } }
+async function dOpBewaar(){
+  const f=dOpForm; if(!f.deadline){ melding('Kies een deadline'); return }
+  try{ const j=await api('opdracht',{docentcode:dCodeNu(),opdracht:{klas:f.klas,groep:groepNorm(f.groep),w:f.w,eis:f.eis,deadline:f.deadline,titel:f.titel.trim(),lv:f.eis==='brons'?f.lv:[]}});
+    D.opdrachten=j.opdrachten; dOpForm=Object.assign({},f,{titel:'',lv:[]}); melding('Opdracht klaargezet'); tekenDocent() }
+  catch(e){ melding(e.message,4000) }
+}
+async function dOpWis(id){
+  if(!confirm('Deze opdracht verwijderen? Leerlingen zien hem dan niet meer.')) return;
+  try{ const j=await api('opdracht',{docentcode:dCodeNu(),wis:id}); D.opdrachten=j.opdrachten; tekenDocent() }catch(e){ melding(e.message,4000) }
 }
 
 start();
